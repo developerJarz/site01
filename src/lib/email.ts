@@ -161,3 +161,36 @@ export async function sendOtpEmail(email: string, otpCode: string) {
       : "Email configuration incomplete. Set SMTP_HOST/SMTP_USER/SMTP_PASS or BREVO_API_KEY."
   );
 }
+
+/**
+ * Sends a plain notification email (auction results, verification decisions). Uses Brevo when
+ * configured, otherwise SMTP; with neither set it does nothing. Never throws: email is optional and
+ * the in-app notification is the source of truth.
+ */
+export async function sendTransactionalEmail(to: string, subject: string, html: string): Promise<boolean> {
+  const from = process.env.SMTP_FROM?.trim() || process.env.SMTP_USER?.trim();
+  const brevo = process.env.BREVO_API_KEY?.trim();
+  try {
+    if (brevo && from) {
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { accept: "application/json", "api-key": brevo, "content-type": "application/json" },
+        body: JSON.stringify({ sender: { name: "CarHat.bd", email: from }, to: [{ email: to }], subject, htmlContent: html }),
+      });
+      if (res.ok) return true;
+      console.error("Brevo notification email failed:", res.status);
+    }
+    const host = process.env.SMTP_HOST?.trim();
+    const user = process.env.SMTP_USER?.trim();
+    const pass = process.env.SMTP_PASS?.trim();
+    if (host && user && pass && from) {
+      const port = Number(process.env.SMTP_PORT?.trim()) || 587;
+      const transporter = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass }, connectionTimeout: 8000, socketTimeout: 10000 });
+      await transporter.sendMail({ from: `"CarHat.bd" <${from}>`, to, subject, html });
+      return true;
+    }
+  } catch (error) {
+    console.error("Notification email failed:", error instanceof Error ? error.message : error);
+  }
+  return false;
+}

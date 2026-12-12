@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { NavSearch } from "./NavSearch";
 import { UserAvatar } from "@/components/UserAvatar";
 import { useUnreadCount } from "./useUnreadCount";
+import { useNotificationCount } from "./NotificationFeed";
 import { PANEL_LINKS } from "@/lib/site-config";
 import { isStaffRole } from "@/lib/permissions";
 
@@ -44,6 +45,8 @@ function SiteNavbar({ pathname }: { pathname: string }) {
   const { settings } = useSiteSettings();
   const { openPanel, favoriteIds, compareCars } = useMarketplace();
   const unread = useUnreadCount(!!session?.user);
+  const activity = useNotificationCount(!!session?.user);
+  const bell = unread + activity;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   useEffect(() => {
@@ -101,7 +104,7 @@ function SiteNavbar({ pathname }: { pathname: string }) {
             <IconButton label={favoriteIds.length ? `Wishlist, ${favoriteIds.length} saved` : "Wishlist"} onClick={() => openPanel("saved")} count={favoriteIds.length} className="hidden sm:flex">
               <Heart size={20} />
             </IconButton>
-            <IconButton label={unread ? `Notifications, ${unread} unread` : "Notifications"} onClick={() => openPanel("notifications")} count={unread} dot>
+            <IconButton label={bell ? `Notifications, ${bell} unread` : "Notifications"} onClick={() => openPanel("notifications")} count={bell} dot>
               <Bell size={20} />
             </IconButton>
 

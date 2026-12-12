@@ -1,57 +1,57 @@
-# Graph Report - carhat  (2026-11-18)
+# Graph Report - carhat  (2026-11-25)
 
 ## Corpus Check
-- 384 files · ~422,563 words
+- 457 files · ~478,593 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 52 file(s) not represented in the graph (top: .csv 37, .ttf 9, (none) 3)
 
 ## Summary
-- 2644 nodes · 6788 edges · 196 communities (119 shown, 77 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.88)
+- 3119 nodes · 8849 edges · 204 communities (124 shown, 80 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 61 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3ed99c04`
+- Built from commit: `fbe38ff7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- app/page.tsx
+- motion.tsx
 - AdminShell.tsx
-- upload/route.ts
-- TrafficDashboard.tsx
+- auction/rules.ts
+- cn
 - validate_data.py
-- Listing.ts
+- app/page.tsx
 - core.py
 - seo.ts
 - site-config.ts
-- permissions.ts
-- admin/listings/route.ts
+- users/route.ts
+- brands/page.tsx
 - design_system.py
 - [filename]/route.ts
-- formatLakh
+- [brand]/page.tsx
 - cars/page.tsx
-- cn
-- cars/[slug]/page.tsx
+- appearance/page.tsx
+- SellerAuctionManager.tsx
 - search_stack
 - Data Loading Principles and Patterns
-- lucide-react
-- contact-details.ts
+- utils.ts
+- signup.ts
 - seo-text.ts
 - connectToDatabase
-- sell/page.tsx
-- next
-- DesignSystemGenerator
+- reports/page.tsx
+- buildMetadata
+- test_data_contracts.py
 - test_design_system_mode.py
 - dependencies
 - favorites/route.ts
 - Medusa Admin Dashboard Customizations
 - package.json
-- sanitizeAppearance
-- utils.ts
+- ApiError
+- cars/[slug]/page.tsx
 - BM25
 - _style_is_dark_primary
-- react
+- register/page.tsx
 - next-auth
 - Navigation and Routing
 - compilerOptions
@@ -61,26 +61,26 @@
 - admin/page.tsx
 - test_skill_script_paths.py
 - components.json
-- operations.ts
+- identity/service.ts
 - Part B Semantic Extraction (Subagents)
 - detect_domain
 - Displaying Entities - Patterns and Components
 - CatalogRefreshTest
 - graphify Full Pipeline
-- listings/page.tsx
-- index.ts
+- identity/rules.ts
+- operations.ts
 - graph.json
 - --update Incremental Re-extraction
 - devDependencies
 - seo/page.tsx
-- app/layout.tsx
+- next
 - scripts
 - UI/UX Pro Max - Design Intelligence
 - graphify SKILL.md
 - graphify query reference
 - migrate-images-to-cloudinary.mjs
-- test_catalog_summary_line_endings.py
-- admin/settings/route.ts
+- TestThresholdGate
+- auction/service.ts
 - 5. Re-render Optimization
 - TestTextLayoutDataContracts
 - create-next-app Boilerplate Assets
@@ -98,14 +98,14 @@
 - Headless CMS Guide
 - 6. Rendering Performance
 - 3. Server-Side Performance
-- Navbar.tsx
+- DesignSystemGenerator
 - Forms and Modal Patterns
 - React Best Practices
 - Sections
 - Homepage Vehicle Category Tiles (body-type browse grid)
-- ref_node_assert
+- upload-client.ts
 - Table Selection Pattern
-- car-intent.ts
+- AiAssistant.tsx
 - Complete Examples
 - Key Implementation Details
 - Content Ideation Sources
@@ -120,14 +120,14 @@
 - Before Planning
 - Keyword Research by Buyer Stage
 - 8. Advanced Patterns
-- MarketplacePanels.tsx
+- Button
 - Content Modeling for Marketing
 - Output Format
-- api/newsletter/route.ts
+- profile/page.tsx
 - async-cheap-condition-before-await.md
 - Prefer Statically Analyzable Paths
 - server-hoist-static-io.md
-- site01
+- Bidding and buyer verification
 - AGENTS.md
 - advanced-effect-event-deps.md
 - advanced-event-handler-refs.md
@@ -195,33 +195,41 @@
 - _template.md
 - CLAUDE.md
 - Sell Banner Photo (black Range Rover Sport in front of garage)
-- settings/page.tsx
-- CarsContent
-- image-processing.ts
-- ui.tsx
-- contact-request.ts
-- Footer.tsx
-- listing-input.ts
-- site-settings.ts
-- isStaffRole
-- FONTS.md
+- react
+- CatalogSummaryLineEndingsTest
+- upload/route.ts
+- Button
 - dashboard/page.tsx
+- admin/settings/route.ts
+- TestMetricMath
+- Content Types
+- events/route.ts
+- FONTS.md
+- sell/page.tsx
+- data.ts
+- TestFixtureValidation
+- app/layout.tsx
+- formatLakh
+- fuel.ts
+- Reveal
+- notifications.ts
+- Footer.tsx
+- migrate-bidding.mjs
 - Reviews.tsx
-- buildListingQuery
-- SiteSettingsContext.tsx
-- Content Pillars and Topic Clusters
+- RateLimit.ts
+- auction-sweep.mts
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 196 edges
-2. `connectToDatabase()` - 145 edges
-3. `next` - 129 edges
-4. `lucide-react` - 78 edges
-5. `react` - 69 edges
-6. `Button()` - 68 edges
-7. `requireAdmin()` - 56 edges
-8. `Button()` - 48 edges
-9. `formatLakh()` - 48 edges
-10. `search()` - 43 edges
+1. `cn()` - 231 edges
+2. `connectToDatabase()` - 213 edges
+3. `next` - 164 edges
+4. `Button()` - 98 edges
+5. `lucide-react` - 93 edges
+6. `react` - 83 edges
+7. `requireAdmin()` - 70 edges
+8. `ApiError` - 56 edges
+9. `Button()` - 54 edges
+10. `mongoose` - 52 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `5.4 Don't Define Components Inside Components` --references--> `Avatar()`  [INFERRED]
@@ -248,75 +256,75 @@
 - **Graph Auto-Rebuild Triggers** — _claude_skills_graphify_references_add_watch_watch_mode, _claude_skills_graphify_references_hooks_post_commit_hook, _claude_skills_graphify_references_update_incremental_update, _claude_skills_graphify_references_update_code_only_path [INFERRED 0.85]
 - **Unused Next.js Starter Icons** — public_file_icon, public_globe_icon, public_next_logo, public_vercel_logo, public_window_icon [INFERRED 0.85]
 
-## Communities (196 total, 77 thin omitted)
+## Communities (204 total, 80 thin omitted)
 
-### Community 0 - "app/page.tsx"
-Cohesion: 0.10
-Nodes (46): framer-motion, BANDS, BODY_TABS, BUDGET_BUCKETS, CARD_FIELDS, CarDoc, getHomeData(), Home() (+38 more)
+### Community 0 - "motion.tsx"
+Cohesion: 0.21
+Nodes (21): framer-motion, Home(), CarCardData, CategoryGrid(), FeaturedCars(), HowItWorks(), ICONS, PopularBrands() (+13 more)
 
 ### Community 1 - "AdminShell.tsx"
-Cohesion: 0.18
-Nodes (16): AdminLayout(), metadata, AdminProvider(), AdminShell(), AlertsMenu(), ALL_ITEMS, CommandPalette(), Counts (+8 more)
+Cohesion: 0.09
+Nodes (25): AdminLayout(), metadata, Draft, FragmentRows(), PermissionInfo, Role, ROLE_TINT, RolesResponse (+17 more)
 
-### Community 2 - "upload/route.ts"
-Cohesion: 0.15
-Nodes (24): dynamic, maxDuration, POST(), runtime, saveDocumentLocally(), SITE_IMAGE_PERMISSIONS, DELETE(), dynamic (+16 more)
+### Community 2 - "auction/rules.ts"
+Cohesion: 0.05
+Nodes (62): Ctx, dynamic, GET, dynamic, GET, TABS, dynamic, GET (+54 more)
 
-### Community 3 - "TrafficDashboard.tsx"
-Cohesion: 0.08
-Nodes (50): recharts, ColumnChart(), DonutChart(), GroupedBars(), LineChart(), longDate(), num(), OTHER_COLOR (+42 more)
+### Community 3 - "cn"
+Cohesion: 0.09
+Nodes (51): recharts, BarList(), CategoryTick(), DonutChart(), GroupedBars(), LineChart(), longDate(), num() (+43 more)
 
 ### Community 4 - "validate_data.py"
 Cohesion: 0.07
 Nodes (49): Semantic quality contracts for the core UI/UX datasets., read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract() (+41 more)
 
-### Community 5 - "Listing.ts"
-Cohesion: 0.12
-Nodes (19): dynamic, GET(), GET(), SAFE_TYPES, dynamic, GET(), SellerDoc, SORTS (+11 more)
+### Community 5 - "app/page.tsx"
+Cohesion: 0.10
+Nodes (30): dynamic, GET(), SellerDoc, SORTS, BANDS, BODY_TABS, BUDGET_BUCKETS, CARD_FIELDS (+22 more)
 
 ### Community 6 - "core.py"
 Cohesion: 0.04
 Nodes (54): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25(), _legacy_successor_guidance(), _load_csv() (+46 more)
 
 ### Community 7 - "seo.ts"
-Cohesion: 0.06
-Nodes (59): contentAudit(), dynamic, editablePages(), GET(), LIMITS, PAGE_FIELDS, brandFaq(), BrandPage() (+51 more)
+Cohesion: 0.15
+Nodes (14): ISeoPage, SeoPage, SeoPageSchema, DEFAULT_OG_IMAGE, FALLBACK_GLOBALS, MetadataInput, ChangeFrequency, CORE_KEYWORDS (+6 more)
 
 ### Community 8 - "site-config.ts"
 Cohesion: 0.09
-Nodes (28): AnnouncementTone, AppPromoConfig, brandPalette(), CarFilterMode, CarSortOption, contrastOnWhite(), DEFAULT_WATERMARK, FaqItem (+20 more)
+Nodes (38): AnnouncementTone, CarFilterMode, CarSortOption, FaqItem, FooterColumn, hex(), HOME_SECTIONS, HomeSectionKey (+30 more)
 
-### Community 9 - "permissions.ts"
-Cohesion: 0.13
-Nodes (29): dynamic, GET(), PATCH(), widgetList(), DELETE(), dynamic, GET(), isBuiltIn() (+21 more)
+### Community 9 - "users/route.ts"
+Cohesion: 0.09
+Nodes (42): dynamic, GET(), PATCH(), widgetList(), DELETE(), dynamic, GET(), isBuiltIn() (+34 more)
 
-### Community 10 - "admin/listings/route.ts"
+### Community 10 - "brands/page.tsx"
 Cohesion: 0.14
-Nodes (18): BULK_FIELDS, describeListingChange(), dynamic, EDITABLE_FIELDS, GET(), PAPER_FIELDS, SORTS, STATUSES (+10 more)
+Nodes (25): AboutPage(), BrandsPage(), revalidate, ContactForm(), CONTACT_FAQ, ContactPage(), HELP, revalidate (+17 more)
 
 ### Community 11 - "design_system.py"
-Cohesion: 0.06
-Nodes (51): _detect_page_type(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides(), persist_design_system(), Persist design system to design-system/<project>/ folder using Master +…, Format a page-specific override file with intelligent AI-generated content., Generate intelligent overrides based on page type using layered search. Uses… (+43 more)
+Cohesion: 0.07
+Nodes (43): _detect_page_type(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides(), persist_design_system(), Persist design system to design-system/<project>/ folder using Master +…, Format a page-specific override file with intelligent AI-generated content., Generate intelligent overrides based on page type using layered search. Uses… (+35 more)
 
 ### Community 12 - "[filename]/route.ts"
 Cohesion: 0.22
 Nodes (7): Uploaded Image 1782323677351 (GWR train at station platform; not a car), Uploaded Image 1782323677829 (US one-dollar bill on wood; not a car), Local Uploads Directory Media (served via /uploads/[filename]), ref_fs, ref_path, dynamic, MIME_TYPES
 
-### Community 13 - "formatLakh"
-Cohesion: 0.25
-Nodes (17): @radix-ui/react-tabs, CarImage(), AiAssistant(), FeedList(), BentoCard(), BodyTypeShowcase(), BudgetPicks(), carName() (+9 more)
+### Community 13 - "[brand]/page.tsx"
+Cohesion: 0.22
+Nodes (17): editablePages(), brandFaq(), BrandPage(), CARD_FIELDS, generateMetadata(), loadBrand(), Props, revalidate (+9 more)
 
 ### Community 14 - "cars/page.tsx"
+Cohesion: 0.23
+Nodes (14): CarsContent(), CarsPage(), CategoryChip(), DebouncedInput(), FILTER_KEYS, Filters(), MAKES, ResultsGrid() (+6 more)
+
+### Community 15 - "appearance/page.tsx"
 Cohesion: 0.08
-Nodes (33): Car Brand Logos, Audi logo (four interlocking rings, monochrome), BMW logo (blue roundel with quartered circle), Honda logo (red HONDA wordmark), Hyundai logo (navy italic HYUNDAI wordmark), Kia logo (dark KIA wordmark), Lexus logo (spaced LEXUS wordmark), Mazda logo (MAZDA wordmark) (+25 more)
+Nodes (49): AppearancePage(), Brand, BRAND_COLORS, BrandTab(), CAR_SECTIONS, CATEGORIES, FaqEditor(), FaviconCheck() (+41 more)
 
-### Community 15 - "cn"
+### Community 16 - "SellerAuctionManager.tsx"
 Cohesion: 0.10
-Nodes (50): AppearancePage(), Brand, BRAND_COLORS, BrandTab(), CAR_SECTIONS, CATEGORIES, FaqEditor(), FaviconCheck() (+42 more)
-
-### Community 16 - "cars/[slug]/page.tsx"
-Cohesion: 0.14
-Nodes (24): CARD_FIELDS, CarDetailsPage(), dynamic, getCar, CarActions(), CarGallery(), optimisable(), CarCard() (+16 more)
+Nodes (56): dynamic, ManageBidsPage(), metadata, AuctionBiddingPanel(), BidActions(), BidHistory(), Fact(), MyOffers() (+48 more)
 
 ### Community 17 - "search_stack"
 Cohesion: 0.09
@@ -326,33 +334,33 @@ Nodes (9): _exact_stack_identifier(), Resolve a standalone API identifier even w
 Cohesion: 0.05
 Nodes (36): Authentication/Authorization errors when fetching data, Basic Mutation, Basic Query, Cache Invalidation Guidelines, Common Issues & Solutions, Common Mistake vs Correct Pattern, Common Patterns, Complete Example: Widget with Separate Queries (+28 more)
 
-### Community 19 - "lucide-react"
-Cohesion: 0.09
-Nodes (34): lucide-react, AboutPage(), AUDIENCES, CITIES, FEATURE_ICONS, revalidate, STAT_ICONS, Blog (+26 more)
-
-### Community 20 - "contact-details.ts"
+### Community 19 - "utils.ts"
 Cohesion: 0.08
-Nodes (39): bcryptjs, ref_crypto, nodemailer, AdminContactNumbers(), POST(), POST(), POST(), POST() (+31 more)
+Nodes (44): lucide-react, dynamic, metadata, VerificationPage(), AuctionsPage(), Card, dynamic, load() (+36 more)
+
+### Community 20 - "signup.ts"
+Cohesion: 0.13
+Nodes (23): ref_crypto, nodemailer, POST(), POST(), POST(), POST(), ContactDetails, buildOtpHtml() (+15 more)
 
 ### Community 21 - "seo-text.ts"
-Cohesion: 0.30
-Nodes (17): EditListing(), generateMetadata(), generateMetadata(), autoListingDescription(), autoListingTitle(), CarLike, carName(), cityOf() (+9 more)
+Cohesion: 0.34
+Nodes (15): generateMetadata(), autoListingDescription(), autoListingTitle(), CarLike, carName(), cityOf(), clean(), CONDITION_WORD (+7 more)
 
 ### Community 22 - "connectToDatabase"
-Cohesion: 0.10
-Nodes (49): dynamic, GET(), DELETE(), dynamic, GET(), PATCH(), POST(), DELETE() (+41 more)
+Cohesion: 0.07
+Nodes (65): dynamic, GET(), GET(), DELETE(), dynamic, GET(), PATCH(), POST() (+57 more)
 
-### Community 23 - "sell/page.tsx"
-Cohesion: 0.20
-Nodes (13): FEATURE_OPTIONS, MAKES, SellCarPage(), StepActions(), STEPS, FuelPicker(), PhotoStatus, PhotoUpload (+5 more)
+### Community 23 - "reports/page.tsx"
+Cohesion: 0.28
+Nodes (8): AdminReportsPage(), LABEL, MONTHS, pct(), priceRangeLabel(), ReportData, SERIES_COLORS, STATUS_LABEL
 
-### Community 24 - "next"
-Cohesion: 0.06
-Nodes (24): nextConfig, next, generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), metadata, FAQS (+16 more)
+### Community 24 - "buildMetadata"
+Cohesion: 0.08
+Nodes (20): generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata(), generateMetadata() (+12 more)
 
-### Community 25 - "DesignSystemGenerator"
-Cohesion: 0.06
-Nodes (18): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Select best matching result based on priority keywords., Extract results list from search result dict., Generate complete design system recommendation. variance/motion/density are… (+10 more)
+### Community 25 - "test_data_contracts.py"
+Cohesion: 0.07
+Nodes (19): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), Return deterministic mutations and an audit trail; never execute data., Closed, non-executable grammar for design-system decision rules., Parse the canonical condition -> action-array representation., _validate_action(), Cross-file semantic contracts for curated design data. (+11 more)
 
 ### Community 26 - "test_design_system_mode.py"
 Cohesion: 0.05
@@ -363,24 +371,24 @@ Cohesion: 0.08
 Nodes (25): dependencies, axios, bcryptjs, class-variance-authority, cloudinary, clsx, framer-motion, @hookform/resolvers (+17 more)
 
 ### Community 28 - "favorites/route.ts"
-Cohesion: 0.24
-Nodes (10): currentUserId(), DELETE(), dynamic, failure(), GET(), POST(), GET(), FavoriteRequestError (+2 more)
+Cohesion: 0.31
+Nodes (8): currentUserId(), DELETE(), dynamic, failure(), GET(), POST(), FavoriteRequestError, parseFavoriteMutation()
 
 ### Community 29 - "Medusa Admin Dashboard Customizations"
 Cohesion: 0.07
-Nodes (28): 1. Data Loading (CRITICAL), 1. Start the Development Server, 2. Access the Admin Dashboard, 2. Design System (CRITICAL), 3. Data Display (HIGH), 3. Navigate to Your Custom UI, 4. Test Functionality, 4. Typography (HIGH) (+20 more)
+Nodes (27): 1. Data Loading (CRITICAL), 1. Start the Development Server, 2. Access the Admin Dashboard, 2. Design System (CRITICAL), 3. Data Display (HIGH), 3. Navigate to Your Custom UI, 4. Test Functionality, 4. Typography (HIGH) (+19 more)
 
 ### Community 30 - "package.json"
 Cohesion: 0.08
-Nodes (23): name, private, version, axios, class-variance-authority, clsx, @hookform/resolvers, @radix-ui/react-dialog (+15 more)
+Nodes (24): name, private, version, axios, class-variance-authority, clsx, @hookform/resolvers, @radix-ui/react-dialog (+16 more)
 
-### Community 31 - "sanitizeAppearance"
-Cohesion: 0.32
-Nodes (13): intIn(), links(), obj(), pick(), safeHref(), safeImageUrl(), sanitizeAppearance(), sanitizeAppPromo() (+5 more)
+### Community 31 - "ApiError"
+Cohesion: 0.11
+Nodes (48): dynamic, GET, runtime, Ctx, dynamic, GET, POST, Ctx (+40 more)
 
-### Community 32 - "utils.ts"
-Cohesion: 0.17
-Nodes (13): GET(), CarImageProps, EASE, HeroSection(), rollKeyframes(), LiveListings(), TONES, NavSearch() (+5 more)
+### Community 32 - "cars/[slug]/page.tsx"
+Cohesion: 0.15
+Nodes (29): CARD_FIELDS, CarDetailsPage(), dynamic, getCar, label(), CarActions(), CarGallery(), optimisable() (+21 more)
 
 ### Community 33 - "BM25"
 Cohesion: 0.13
@@ -390,13 +398,13 @@ Nodes (8): BM25, BM25 ranking algorithm for text search, Lowercase, normalize sy
 Cohesion: 0.21
 Nodes (7): _query_wants_dark(), True when a styles.csv row describes itself as dark-first., True when the query explicitly asks for a dark theme., Resolve the mode the rest of the output has to agree with., _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution
 
-### Community 35 - "react"
-Cohesion: 0.16
-Nodes (26): react, Error(), ForgotPasswordPage(), post(), LoginForm(), LoginPage(), MESSAGES, NotFound() (+18 more)
+### Community 35 - "register/page.tsx"
+Cohesion: 0.22
+Nodes (15): ForgotPasswordPage(), post(), LoginForm(), LoginPage(), MESSAGES, post(), RegisterPage(), ROLES (+7 more)
 
 ### Community 36 - "next-auth"
-Cohesion: 0.13
-Nodes (20): next-auth, handler, dynamic, dynamic, dynamic, POST(), dynamic, dynamic (+12 more)
+Cohesion: 0.08
+Nodes (29): bcryptjs, next-auth, handler, dynamic, GET(), POST(), dynamic, GET() (+21 more)
 
 ### Community 37 - "Navigation and Routing"
 Cohesion: 0.08
@@ -411,16 +419,16 @@ Cohesion: 0.40
 Nodes (5): CarHat Brand Identity (teal-to-blue gradient wordmark with SUV in C and top-down car as H), CarHat BD Logo (car-hat-bd.png), Hero Photo (white BMW M5 in motion), Default Open Graph Share Card (og-default.jpg), Social Share Card Messaging (Buy & sell cars in Bangladesh, Paper Verified, Post your car free)
 
 ### Community 40 - "db.ts"
-Cohesion: 0.07
-Nodes (41): mongoose, dailySeries(), dynamic, GET(), perDay(), withThumb(), dynamic, GET() (+33 more)
+Cohesion: 0.06
+Nodes (60): mongoose, dynamic, dynamic, dailySeries(), dynamic, GET(), perDay(), withThumb() (+52 more)
 
 ### Community 41 - "watermark.ts"
-Cohesion: 0.08
-Nodes (33): ref_node_fs, ref_node_module, ref_node_path, sharp, dynamic, POST(), runtime, SAMPLES (+25 more)
+Cohesion: 0.09
+Nodes (28): dynamic, POST(), runtime, SAMPLES, listingWatermark(), WATERMARK_FONTS, buildWatermark(), drawWatermark() (+20 more)
 
 ### Community 42 - "admin/page.tsx"
-Cohesion: 0.13
-Nodes (25): ActionCard(), ActivityEntry, AdminDashboard(), CONDITION_LABEL, CustomizeDashboard(), DashboardData, Kpi(), PRICE_PARAMS (+17 more)
+Cohesion: 0.12
+Nodes (26): ActionCard(), ActivityEntry, AdminDashboard(), CONDITION_LABEL, CustomizeDashboard(), DashboardData, Kpi(), PRICE_PARAMS (+18 more)
 
 ### Community 43 - "test_skill_script_paths.py"
 Cohesion: 0.38
@@ -430,9 +438,9 @@ Nodes (5): Every script invocation in the shipped skill markdown resolves from t
 Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
-### Community 45 - "operations.ts"
-Cohesion: 0.27
-Nodes (9): cloudinary, cloudinaryUrl, started, ImagePurpose, incomingCompression(), streamUpload(), uploadDocument(), uploadImage() (+1 more)
+### Community 45 - "identity/service.ts"
+Cohesion: 0.10
+Nodes (42): ref_node_crypto, ACTIONS, Ctx, dynamic, GET, POST, staff(), authorised() (+34 more)
 
 ### Community 46 - "Part B Semantic Extraction (Subagents)"
 Cohesion: 0.16
@@ -450,13 +458,13 @@ Nodes (22): Card with elevation and hover, Common Class Patterns, Compact List (
 Cohesion: 0.18
 Nodes (14): graphify exports reference, FalkorDB Export, GraphML Export, MCP Stdio Server (graphify.serve), Neo4j Export, SVG Export, Token Reduction Benchmark, Corpus Size Warning (>2M words / >500 files) (+6 more)
 
-### Community 51 - "listings/page.tsx"
-Cohesion: 0.11
-Nodes (34): Don't Define Components Inside Components, AdminListingsPage(), BulkButton(), dataUrlToBlob(), Listing, ListingsManager(), ListResponse, PAPER_FILTERS (+26 more)
+### Community 51 - "identity/rules.ts"
+Cohesion: 0.07
+Nodes (35): mongodb-memory-server, Detail, Row, Own, ageOn(), APPROVAL_VALID_MS, APPROVED_RETENTION_AFTER_EXPIRY_MS, CONSENT_TEXT (+27 more)
 
-### Community 52 - "index.ts"
-Cohesion: 0.23
-Nodes (14): ref_server_only, dynamic, GET(), checkCloudinaryConnection(), CloudinaryHealthResult, src_lib_cloudinary_checkcloudinaryconnection, src_lib_cloudinary_client_cloudinary, getCloudinaryClient() (+6 more)
+### Community 52 - "operations.ts"
+Cohesion: 0.14
+Nodes (24): cloudinary, ref_server_only, cloudinaryUrl, started, checkCloudinaryConnection(), CloudinaryHealthResult, src_lib_cloudinary_client_cloudinary, getCloudinaryClient() (+16 more)
 
 ### Community 53 - "graph.json"
 Cohesion: 0.23
@@ -467,20 +475,20 @@ Cohesion: 0.33
 Nodes (11): graphify add/watch reference, graphify add (URL ingest), needs_update Flag, --watch Folder Watcher, Post-Commit Auto-Rebuild Hook, graphify update reference, Code-Only Update Path, Graph Diff (+3 more)
 
 ### Community 55 - "devDependencies"
-Cohesion: 0.18
-Nodes (11): devDependencies, eslint, eslint-config-next, tailwindcss, @tailwindcss/postcss, @types/bcryptjs, @types/node, @types/nodemailer (+3 more)
+Cohesion: 0.17
+Nodes (12): devDependencies, eslint, eslint-config-next, mongodb-memory-server, tailwindcss, @tailwindcss/postcss, @types/bcryptjs, @types/node (+4 more)
 
 ### Community 56 - "seo/page.tsx"
-Cohesion: 0.12
-Nodes (26): AdminSeoPage(), Audit, CheckList(), Defaults, EMPTY, EMPTY_REVIEW, Globals, HealthReport() (+18 more)
+Cohesion: 0.10
+Nodes (34): AdminSeoPage(), Audit, CheckList(), Defaults, DefaultsEditor(), EMPTY, EMPTY_REVIEW, Globals (+26 more)
 
-### Community 57 - "app/layout.tsx"
-Cohesion: 0.26
-Nodes (11): src_app_globals, generateMetadata(), jakarta, RootLayout(), viewport, AnnouncementBar(), ALWAYS_OPEN, MaintenanceGate() (+3 more)
+### Community 57 - "next"
+Cohesion: 0.09
+Nodes (12): nextConfig, next, metadata, dynamic, GET(), dynamic, GET(), metadata (+4 more)
 
 ### Community 58 - "scripts"
-Cohesion: 0.20
-Nodes (10): scripts, build, check:cloudinary, dev, lint, migrate:images, netlify:build, prepublishOnly (+2 more)
+Cohesion: 0.17
+Nodes (12): scripts, build, check:cloudinary, dev, lint, migrate:bidding, migrate:images, netlify:build (+4 more)
 
 ### Community 59 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.11
@@ -495,16 +503,12 @@ Cohesion: 0.36
 Nodes (9): graphify query reference, BFS Traversal, DFS Traversal, /graphify explain, /graphify path, Constrained Query Expansion, save-result Feedback Loop, Token Budget (--budget) (+1 more)
 
 ### Community 62 - "migrate-images-to-cloudinary.mjs"
-Cohesion: 0.23
-Nodes (14): ref_node_crypto, APPLY, compress(), configureCloudinary(), kind(), main(), migrateArray(), migrateField() (+6 more)
+Cohesion: 0.15
+Nodes (19): ref_node_fs, ref_node_path, ref_node_url, APPLY, compress(), configureCloudinary(), kind(), main() (+11 more)
 
-### Community 63 - "test_catalog_summary_line_endings.py"
-Cohesion: 0.08
-Nodes (11): CatalogSummaryLineEndingsTest, _load_generator(), The catalog snapshot must not depend on the checkout's line endings. Regression…, Simulate a Windows checkout: the recorded hashes must still validate., Unit tests for metric math and relevance fixture validation., TestFixtureValidation, TestMetricMath, TestThresholdGate (+3 more)
-
-### Community 64 - "admin/settings/route.ts"
-Cohesion: 0.35
-Nodes (12): appearanceUpdate(), dynamic, GET(), PATCH(), settingsUpdate(), text(), invalidateSeoCache(), resolveAppearance() (+4 more)
+### Community 64 - "auction/service.ts"
+Cohesion: 0.18
+Nodes (36): POST, extensionFor(), isVerificationActive(), minimumNextBid(), settlementOutcome, statusAfterClose(), validateBid(), acceptWinningBid() (+28 more)
 
 ### Community 65 - "5. Re-render Optimization"
 Cohesion: 0.12
@@ -516,7 +520,7 @@ Nodes (6): create-next-app Boilerplate Assets, File icon (document with folded c
 
 ### Community 69 - "Content Strategy"
 Cohesion: 0.13
-Nodes (15): Calendar Split: 60/30/10, Content Strategy, Content Types, Create Once, Distribute Twice, Link-Earning Formats, Per-Format Execution Discipline, References, Related Skills (+7 more)
+Nodes (15): Calendar Split: 60/30/10, Content Pillars and Topic Clusters, Content Strategy, Create Once, Distribute Twice, How to Identify Pillars, Per-Format Execution Discipline, Pillar Criteria, Pillar Structure (+7 more)
 
 ### Community 70 - "graphify transcribe reference"
 Cohesion: 0.67
@@ -562,9 +566,9 @@ Nodes (12): 6.10 Use React DOM Resource Hints, 6.11 Use useTransition Over Manua
 Cohesion: 0.18
 Nodes (10): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Server Actions Like API Routes, 3.2 Avoid Duplicate Serialization in RSC Props, 3.3 Avoid Shared Module State for Request Data, 3.4 Cross-Request LRU Caching, 3.5 Hoist Static I/O to Module Level, 3.6 Minimize Serialization at RSC Boundaries, 3.7 Parallel Data Fetching with Component Composition (+2 more)
 
-### Community 82 - "Navbar.tsx"
-Cohesion: 0.13
-Nodes (20): CarCardData, IconButton(), MarketplacePanels, MenuItem(), MobileBottomNav(), Navbar(), NavLink, NO_BOTTOM_NAV (+12 more)
+### Community 82 - "DesignSystemGenerator"
+Cohesion: 0.11
+Nodes (12): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., Extract results list from search result dict. (+4 more)
 
 ### Community 83 - "Forms and Modal Patterns"
 Cohesion: 0.20
@@ -582,17 +586,17 @@ Nodes (9): 1. Eliminating Waterfalls (async), 2. Bundle Size Optimization (bundl
 Cohesion: 0.20
 Nodes (10): App Promo Car Photo (silver Toyota RAV4, portrait), Electric Category Tile (white Tesla Model Y), Hatchback Category Tile (blue VW Polo), Hybrid Category Tile (grey Toyota Camry), Luxury Category Tile (white Mercedes GLE Coupe), MPV Category Tile (white Ford Expedition), Pickup Category Tile (tan Toyota Tacoma), Sedan Category Tile (white Toyota Corolla) (+2 more)
 
-### Community 87 - "ref_node_assert"
-Cohesion: 0.28
-Nodes (5): ref_node_assert, ref_node_test, valid, valid, good
+### Community 87 - "upload-client.ts"
+Cohesion: 0.23
+Nodes (11): ProfilePhotoUpload(), choose(), save(), compressImageFile(), PhotoStatus, PhotoUpload, postOnce(), UploadError (+3 more)
 
 ### Community 88 - "Table Selection Pattern"
 Cohesion: 0.22
 Nodes (9): Complete Widget Example: Related Products Selection, Contents, For Categories Selection, For Custom Endpoints, For Regions Selection, Important Notes, Pattern Variations, Pre-Implementation Requirements for pnpm (+1 more)
 
-### Community 89 - "car-intent.ts"
-Cohesion: 0.21
-Nodes (11): amount(), CarIntent, CATEGORY_WORDS, CITIES, CITY_ALIASES, describeIntent(), FUEL_WORDS, intentToParams() (+3 more)
+### Community 89 - "AiAssistant.tsx"
+Cohesion: 0.16
+Nodes (16): AiAssistant(), Match, Reply, SUGGESTIONS, AI_DEFAULT, amount(), CarIntent, CATEGORY_WORDS (+8 more)
 
 ### Community 90 - "Complete Examples"
 Cohesion: 0.25
@@ -650,81 +654,105 @@ Nodes (5): Awareness Stage, Consideration Stage, Decision Stage, Implementation 
 Cohesion: 0.40
 Nodes (5): 8.1 Do Not Put Effect Events in Dependency Arrays, 8.2 Initialize App Once, Not Per Mount, 8.3 Store Event Handlers in Refs, 8.4 useEffectEvent for Stable Callback Refs, 8. Advanced Patterns
 
-### Community 104 - "MarketplacePanels.tsx"
-Cohesion: 0.21
-Nodes (20): DashboardPage(), PriceDialog(), Shortcut(), Stat(), ComparePanel(), CONDITION, FUEL, GEAR (+12 more)
+### Community 104 - "Button"
+Cohesion: 0.11
+Nodes (46): AdminFraudReportsPage(), FraudItem, PriceDialog(), ListingTraffic(), REPORT_REASONS, ReportListingModal(), ReportListingModalProps, CounterDialog() (+38 more)
 
 ### Community 105 - "Content Modeling for Marketing"
-Cohesion: 0.40
-Nodes (5): Common Marketing Content Types, Content Modeling for Marketing, Core Principles, SEO Fields Checklist, slug()
+Cohesion: 0.50
+Nodes (4): Common Marketing Content Types, Content Modeling for Marketing, Core Principles, SEO Fields Checklist
 
 ### Community 106 - "Output Format"
 Cohesion: 0.50
 Nodes (4): 1. Content Pillars, 2. Priority Topics, 3. Topic Cluster Map, Output Format
 
-### Community 107 - "api/newsletter/route.ts"
-Cohesion: 0.36
-Nodes (4): dynamic, POST(), NewsletterRequestError, parseNewsletterSignup()
+### Community 107 - "profile/page.tsx"
+Cohesion: 0.06
+Nodes (49): ref_node_assert, ref_node_module, ref_node_test, Message, AdminContactNumbers(), dynamic, POST(), dynamic (+41 more)
 
 ### Community 109 - "Prefer Statically Analyzable Paths"
 Cohesion: 0.50
 Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
 
-### Community 181 - "settings/page.tsx"
-Cohesion: 0.36
-Nodes (7): AdminSettingsPage(), Form, IconInput(), pickForm(), SOCIAL, Tab, SaveBar()
+### Community 112 - "Bidding and buyer verification"
+Cohesion: 0.25
+Nodes (7): Bidding and buyer verification, Environment variables, Image storage, Lifecycle, site01, Tests, Upgrading from the earlier draft
 
-### Community 182 - "CarsContent"
-Cohesion: 0.28
-Nodes (9): CarsContent(), CarsPage(), CategoryChip(), DebouncedInput(), Filters(), ResultsGrid(), ResultsSkeleton(), Segmented() (+1 more)
+### Community 181 - "react"
+Cohesion: 0.10
+Nodes (17): react, Blog, emptyForm, Contact(), Error(), NotFound(), TONES, ALWAYS_OPEN (+9 more)
 
-### Community 183 - "image-processing.ts"
-Cohesion: 0.32
-Nodes (7): IMAGE_TARGETS, ImageJob, ImageProcessorUnavailable, loadSharp(), optimiseImage(), SharpFactory, WatermarkSpec
+### Community 182 - "CatalogSummaryLineEndingsTest"
+Cohesion: 0.40
+Nodes (3): CatalogSummaryLineEndingsTest, _load_generator(), Simulate a Windows checkout: the recorded hashes must still validate.
 
-### Community 184 - "ui.tsx"
-Cohesion: 0.08
-Nodes (44): AdminActivityPage(), AREA_ICON, AREA_TONE, Entry, fullDate(), PERIODS, Response, AdminInboxPage() (+36 more)
+### Community 183 - "upload/route.ts"
+Cohesion: 0.12
+Nodes (32): sharp, dynamic, maxDuration, POST(), runtime, saveDocumentLocally(), SITE_IMAGE_PERMISSIONS, DELETE() (+24 more)
 
-### Community 185 - "contact-request.ts"
+### Community 184 - "Button"
+Cohesion: 0.07
+Nodes (76): Don't Define Components Inside Components, AdminActivityPage(), AREA_ICON, AREA_TONE, Entry, fullDate(), PERIODS, Response (+68 more)
+
+### Community 185 - "dashboard/page.tsx"
+Cohesion: 0.14
+Nodes (23): DashboardPage(), DashboardSummary, MyListing, Shortcut(), Stat(), STATUS, Tab, TABS (+15 more)
+
+### Community 186 - "admin/settings/route.ts"
+Cohesion: 0.17
+Nodes (22): appearanceUpdate(), dynamic, GET(), PATCH(), settingsUpdate(), text(), dynamic, GET() (+14 more)
+
+### Community 188 - "Content Types"
+Cohesion: 0.50
+Nodes (4): Content Types, Link-Earning Formats, Searchable Content Types, Shareable Content Types
+
+### Community 189 - "events/route.ts"
+Cohesion: 0.19
+Nodes (11): POST(), dynamic, GET(), SOURCE, Totals, AnalyticsRequestError, analyticsScope(), parseAnalyticsRequest() (+3 more)
+
+### Community 191 - "sell/page.tsx"
 Cohesion: 0.20
-Nodes (12): Message, dynamic, POST(), CONTACT_TOPICS, ContactInput, ContactRequestError, ContactTopic, parseContactRequest() (+4 more)
+Nodes (13): DealData, SafeDealRoomPage(), STEPS, Loading(), FEATURE_OPTIONS, MAKES, SellCarPage(), StepActions() (+5 more)
 
-### Community 186 - "Footer.tsx"
+### Community 192 - "data.ts"
+Cohesion: 0.08
+Nodes (36): Car Brand Logos, Audi logo (four interlocking rings, monochrome), BMW logo (blue roundel with quartered circle), Honda logo (red HONDA wordmark), Hyundai logo (navy italic HYUNDAI wordmark), Kia logo (dark KIA wordmark), Lexus logo (spaced LEXUS wordmark), Mazda logo (MAZDA wordmark) (+28 more)
+
+### Community 194 - "app/layout.tsx"
+Cohesion: 0.17
+Nodes (17): src_app_globals, generateMetadata(), jakarta, RootLayout(), viewport, identity(), TrafficTracker(), AnnouncementBar() (+9 more)
+
+### Community 195 - "formatLakh"
+Cohesion: 0.25
+Nodes (11): EASE, HeroSection(), rollKeyframes(), FeedList(), LiveListings(), NavSearch(), POPULAR, SearchResult (+3 more)
+
+### Community 196 - "fuel.ts"
+Cohesion: 0.20
+Nodes (13): FUEL_LABEL, FUEL_TYPES, FuelLike, FuelType, parseFuelTypes(), CONDITIONS, ListingInput, number() (+5 more)
+
+### Community 197 - "Reveal"
+Cohesion: 0.24
+Nodes (10): AppleLogo(), AppPromo(), PERKS, PlayLogo(), optimisable(), POINTS, SellBanner(), Float() (+2 more)
+
+### Community 198 - "notifications.ts"
+Cohesion: 0.24
+Nodes (10): sendTransactionalEmail(), INotification, Notification, NOTIFICATION_TYPES, NotificationSchema, NotificationType, emailHtml(), escapeHtml() (+2 more)
+
+### Community 199 - "Footer.tsx"
 Cohesion: 0.47
 Nodes (8): Footer(), NewsletterForm(), SiteFooter(), FacebookIcon(), InstagramIcon(), LinkedinIcon(), TwitterIcon(), YoutubeIcon()
 
-### Community 187 - "listing-input.ts"
-Cohesion: 0.27
-Nodes (10): FUEL_TYPES, parseFuelTypes(), CONDITIONS, ListingInput, number(), oneOf(), parseListingInput(), strings() (+2 more)
+### Community 200 - "migrate-bidding.mjs"
+Cohesion: 0.25
+Nodes (7): apply, AUCTION, BID, OPEN, uri, USER_FIELDS, userFilter
 
-### Community 188 - "site-settings.ts"
-Cohesion: 0.24
-Nodes (11): dynamic, GET(), ISiteSettings, ITestimonial, SiteSettings, SiteSettingsSchema, AppearanceSettings, DEFAULT_APPEARANCE (+3 more)
-
-### Community 189 - "isStaffRole"
-Cohesion: 0.17
-Nodes (13): POST(), dynamic, GET(), SOURCE, Totals, AnalyticsRequestError, analyticsScope(), parseAnalyticsRequest() (+5 more)
-
-### Community 191 - "dashboard/page.tsx"
-Cohesion: 0.11
-Nodes (27): ChatMessage, Conversation, MessagesContent(), MessagesPage(), QUICK_REPLIES_BUYER, QUICK_REPLIES_SELLER, DashboardSummary, MyListing (+19 more)
-
-### Community 192 - "Reviews.tsx"
+### Community 201 - "Reviews.tsx"
 Cohesion: 0.39
 Nodes (6): TESTIMONIALS, loadReviews(), Reviews(), AVATAR_TINTS, ReviewItem, ReviewsCarousel()
 
-### Community 193 - "buildListingQuery"
-Cohesion: 0.43
-Nodes (6): fuelMatch(), BODY_MODELS, buildListingQuery(), literal(), price(), query()
-
-### Community 194 - "SiteSettingsContext.tsx"
-Cohesion: 0.20
-Nodes (12): identity(), TrafficTracker(), Providers(), MarketplaceProvider(), DEFAULT_SETTINGS, mergeSettings(), SiteSettingsContext, SiteSettingsContextType (+4 more)
-
-### Community 195 - "Content Pillars and Topic Clusters"
+### Community 202 - "RateLimit.ts"
 Cohesion: 0.50
-Nodes (4): Content Pillars and Topic Clusters, How to Identify Pillars, Pillar Criteria, Pillar Structure
+Nodes (3): IRateLimit, RateLimit, RateLimitSchema
 
 ## Ambiguous Edges - Review These
 - `Local Uploads Directory Media (served via /uploads/[filename])` → `Uploaded Image 1782323677351 (GWR train at station platform; not a car)`  [AMBIGUOUS]
@@ -733,9 +761,9 @@ Nodes (4): Content Pillars and Topic Clusters, How to Identify Pillars, Pillar C
   public/uploads/1782323677829-d5y9y0.webp · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **884 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+879 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1122 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **77 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1007 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+1002 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1263 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **80 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -744,13 +772,13 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `Local Uploads Directory Media (served via /uploads/[filename])` and `Uploaded Image 1782323677829 (US one-dollar bill on wood; not a car)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `next` connect `next` to `app/page.tsx`, `AdminShell.tsx`, `upload/route.ts`, `TrafficDashboard.tsx`, `Listing.ts`, `seo.ts`, `permissions.ts`, `admin/listings/route.ts`, `[filename]/route.ts`, `formatLakh`, `cars/page.tsx`, `cn`, `cars/[slug]/page.tsx`, `lucide-react`, `contact-details.ts`, `connectToDatabase`, `sell/page.tsx`, `favorites/route.ts`, `package.json`, `utils.ts`, `react`, `next-auth`, `db.ts`, `watermark.ts`, `admin/page.tsx`, `listings/page.tsx`, `index.ts`, `settings/page.tsx`, `ui.tsx`, `seo/page.tsx`, `contact-request.ts`, `app/layout.tsx`, `site-settings.ts`, `isStaffRole`, `Footer.tsx`, `dashboard/page.tsx`, `admin/settings/route.ts`, `Reviews.tsx`, `SiteSettingsContext.tsx`, `Navbar.tsx`, `MarketplacePanels.tsx`, `api/newsletter/route.ts`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `app/page.tsx`, `AdminShell.tsx`, `TrafficDashboard.tsx`, `seo.ts`, `formatLakh`, `cars/page.tsx`, `cars/[slug]/page.tsx`, `lucide-react`, `seo-text.ts`, `sell/page.tsx`, `next`, `utils.ts`, `react`, `admin/page.tsx`, `listings/page.tsx`, `settings/page.tsx`, `CarsContent`, `ui.tsx`, `seo/page.tsx`, `app/layout.tsx`, `Footer.tsx`, `dashboard/page.tsx`, `Reviews.tsx`, `Navbar.tsx`, `MarketplacePanels.tsx`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
-- **Why does `Avatar()` connect `listings/page.tsx` to `5. Re-render Optimization`, `cn`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `motion.tsx`, `AdminShell.tsx`, `auction/rules.ts`, `cn`, `app/page.tsx`, `seo.ts`, `users/route.ts`, `brands/page.tsx`, `[filename]/route.ts`, `[brand]/page.tsx`, `cars/page.tsx`, `appearance/page.tsx`, `SellerAuctionManager.tsx`, `utils.ts`, `signup.ts`, `connectToDatabase`, `reports/page.tsx`, `buildMetadata`, `favorites/route.ts`, `package.json`, `ApiError`, `cars/[slug]/page.tsx`, `register/page.tsx`, `next-auth`, `db.ts`, `watermark.ts`, `admin/page.tsx`, `identity/service.ts`, `react`, `upload/route.ts`, `Button`, `seo/page.tsx`, `admin/settings/route.ts`, `dashboard/page.tsx`, `events/route.ts`, `sell/page.tsx`, `data.ts`, `app/layout.tsx`, `formatLakh`, `Reveal`, `Footer.tsx`, `Reviews.tsx`, `AiAssistant.tsx`, `Button`, `profile/page.tsx`?**
+  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `motion.tsx`, `AdminShell.tsx`, `app/page.tsx`, `brands/page.tsx`, `[brand]/page.tsx`, `cars/page.tsx`, `appearance/page.tsx`, `SellerAuctionManager.tsx`, `utils.ts`, `buildMetadata`, `cars/[slug]/page.tsx`, `register/page.tsx`, `admin/page.tsx`, `react`, `Button`, `dashboard/page.tsx`, `seo/page.tsx`, `sell/page.tsx`, `data.ts`, `app/layout.tsx`, `formatLakh`, `Footer.tsx`, `Reviews.tsx`, `Button`, `profile/page.tsx`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Why does `slug()` connect `brands/page.tsx` to `Content Modeling for Marketing`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _884 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `app/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09643483343074226 - nodes in this community are weakly interconnected._
+  _1007 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `AdminShell.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.09359605911330049 - nodes in this community are weakly interconnected._

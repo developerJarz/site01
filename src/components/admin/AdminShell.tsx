@@ -7,8 +7,8 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import {
-  Activity, BarChart3, Bell, BookOpen, Car, ChevronsLeft, ChevronsRight, Clock, CornerDownLeft, ExternalLink, FileSearch, History, Inbox, LayoutDashboard,
-  Lock, LogOut, Mail, Menu, Palette, Search, SearchCheck, Settings, ShieldCheck, Store, Users, X,
+  Activity, BarChart3, Bell, BookOpen, Car, ChevronsLeft, ChevronsRight, Clock, CornerDownLeft, ExternalLink, FileSearch, Gavel, History, Inbox, LayoutDashboard,
+  Lock, LogOut, Mail, Menu, Palette, Search, SearchCheck, Settings, ShieldAlert, ShieldCheck, Store, UserCheck, Users, X,
 } from "lucide-react";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { ToastProvider } from "./Toast";
@@ -16,7 +16,7 @@ import { AdminProvider, useAdmin } from "./AdminContext";
 import { canAny, permissionsForPath } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
-type Counts = { pendingListings: number; paperAwaiting: number; newMessages: number };
+type Counts = { pendingListings: number; paperAwaiting: number; newMessages: number; pendingVerifications: number; liveAuctions: number };
 type NavItem = { href: string; label: string; icon: typeof Car; badge?: keyof Counts; exact?: boolean };
 
 const NAV: { group: string; items: NavItem[] }[] = [
@@ -26,6 +26,9 @@ const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/listings", label: "Listings", icon: Car, badge: "pendingListings" },
       { href: "/admin/listings?papers=awaiting", label: "Paper checks", icon: FileSearch, badge: "paperAwaiting" },
+      { href: "/admin/verifications", label: "Buyer verification", icon: UserCheck, badge: "pendingVerifications" },
+      { href: "/admin/auctions", label: "Auctions", icon: Gavel, badge: "liveAuctions" },
+      { href: "/admin/fraud", label: "Fraud Reports", icon: ShieldAlert },
     ],
   },
   {
@@ -189,7 +192,7 @@ function Shell({ children }: { children: React.ReactNode }) {
                       {mini && badge > 0 && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-warning" aria-hidden />}
                       {!mini && badge > 0 && (
                         <span className={cn("min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] font-bold tabular",
-                          item.badge === "newMessages" ? "bg-electric text-white" : "bg-warning-soft text-warning")}>
+                          item.badge === "newMessages" || item.badge === "liveAuctions" ? "bg-electric text-white" : "bg-warning-soft text-warning")}>
                           {badge > 99 ? "99+" : badge}<span className="sr-only"> waiting</span>
                         </span>
                       )}

@@ -1,0 +1,353 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import {
+  ShieldCheck,
+  BadgeCheck,
+  UserCheck,
+  Upload,
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Lock,
+  Camera,
+  FileText,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { uploadFile } from "@/lib/upload-client";
+
+export function NidVerificationCard() {
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Form state
+  const [nidNumber, setNidNumber] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [frontUrl, setFrontUrl] = useState("");
+  const [backUrl, setBackUrl] = useState("");
+  const [selfieUrl, setSelfieUrl] = useState("");
+
+  const [uploadingFront, setUploadingFront] = useState(false);
+  const [uploadingBack, setUploadingBack] = useState(false);
+  const [uploadingSelfie, setUploadingSelfie] = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const loadStatus = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("/api/verification/submit");
+      if (res.ok) {
+        const d = await res.json();
+        setData(d);
+        if (d.user?.nidNumber) setNidNumber(d.user.nidNumber);
+      }
+    } catch (e) {
+      console.error("Failed to load verification status", e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadStatus();
+  }, []);
+
+  const handleFileUpload = async (
+    file: File,
+    setter: (url: string) => void,
+    setLoadingState: (loading: boolean) => void
+  ) => {
+    setLoadingState(true);
+    setError("");
+    try {
+      const res = await uploadFile(file, "documents");
+      if (res && res[0]) setter(res[0]);
+    } catch (e: any) {
+      setError(e.message || "Failed to upload file.");
+    } finally {
+      setLoadingState(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    if (!frontUrl || !backUrl) {
+      setError("Please upload both front and back photos of your National ID.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/verification/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nidNumber,
+          fullName,
+          dateOfBirth,
+          frontUrl,
+          backUrl,
+          selfieUrl,
+        }),
+      });
+
+      const resData = await res.json();
+      if (!res.ok) throw new Error(resData.error || "Failed to submit verification.");
+
+      setSuccess(resData.message || "Verification submitted successfully.");
+      void loadStatus();
+    } catch (err: any) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (loading) {
+    return <div className="skeleton h-48 w-full rounded-3xl" />;
+  }
+
+  const identityStatus = data?.user?.identityStatus || "unsubmitted";
+  const isApproved = identityStatus === "approved";
+  const isPending = identityStatus === "pending";
+  const isRejected = identityStatus === "rejected";
+
+  return (
+    <div className="rounded-3xl border border-hairline bg-white p-6 md:p-8 shadow-soft">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
+        <div>
+          <span className="text-[11px] font-black uppercase tracking-widest text-electric">
+            Identity & Trust
+          </span>
+          <h2 className="mt-1 text-2xl font-extrabold text-night flex items-center gap-2">
+            <UserCheck size={24} className="text-electric" /> National ID (NID) Verification
+          </h2>
+          <p className="mt-1 text-xs text-slate-text">
+            Mandatory for bidding on vehicles and publishing Paper Verified car listings.
+          </p>
+        </div>
+
+        <div>
+          {isApproved && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
+              <BadgeCheck size={16} className="text-emerald-600" />
+              Verified Bidder & Seller ({data.user.bidderNumber})
+            </span>
+          )}
+          {isPending && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning-soft px-3.5 py-1 text-xs font-bold text-warning">
+              <Clock size={16} /> Under Verification Review
+            </span>
+          )}
+          {isRejected && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-destructive/30 bg-danger-soft px-3.5 py-1 text-xs font-bold text-destructive">
+              <AlertCircle size={16} /> Verification Needs Attention
+            </span>
+          )}
+        </div>
+      </div>
+
+      {isApproved ? (
+        <div className="mt-6 rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5 text-emerald-950">
+          <div className="flex items-center gap-2.5 font-bold text-sm">
+            <CheckCircle2 size={18} className="text-emerald-700" />
+            Your Identity is Fully Verified
+          </div>
+          <p className="mt-1.5 text-xs text-emerald-800 leading-relaxed">
+            Your Bangladesh NID has been authenticated by our verification team. You have full access to participate in live auctions, submit verified offers, and publish verified car listings.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
+            <div>
+              <span className="text-emerald-700">Masked Bidder Tag:</span>{" "}
+              <strong>{data.user.bidderNumber}</strong>
+            </div>
+            <div>
+              <span className="text-emerald-700">Verified Since:</span>{" "}
+              {data.user.verifiedAt ? new Date(data.user.verifiedAt).toLocaleDateString("en-BD") : "Active"}
+            </div>
+          </div>
+        </div>
+      ) : isPending ? (
+        <div className="mt-6 rounded-2xl bg-amber-50/70 border border-amber-200 p-5 text-amber-950">
+          <div className="flex items-center gap-2 font-bold text-sm">
+            <Clock size={18} className="text-amber-700" />
+            Your Verification Request is Being Processed
+          </div>
+          <p className="mt-1.5 text-xs text-amber-800 leading-relaxed">
+            Our compliance officers in Dhaka are reviewing your submitted NID documents against the database. Verification typically completes within 12–24 hours.
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+          {isRejected && (
+            <div className="rounded-2xl bg-danger-soft border border-destructive/20 p-4 text-xs text-destructive flex items-start gap-2.5">
+              <AlertCircle size={18} className="shrink-0 mt-0.5" />
+              <div>
+                <strong>Previous submission rejected:</strong>{" "}
+                {data?.user?.rejectionReason || "Uploaded documents were blurry or did not match account name."}
+                <p className="mt-1">Please provide clear photos and resubmit below.</p>
+              </div>
+            </div>
+          )}
+
+          <div className="grid gap-5 md:grid-cols-3">
+            <div>
+              <label className="block text-xs font-bold text-night mb-1.5">
+                Full Name (As on NID) <span className="text-destructive">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="e.g. Md. Salman Hafiz"
+                className="w-full rounded-xl border border-hairline bg-white p-2.5 text-xs text-night outline-none focus:border-electric"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-night mb-1.5">
+                Bangladesh NID Number <span className="text-destructive">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={nidNumber}
+                onChange={(e) => setNidNumber(e.target.value)}
+                placeholder="10-digit Smart NID or 13/17-digit"
+                className="w-full rounded-xl border border-hairline bg-white p-2.5 text-xs text-night outline-none focus:border-electric"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-night mb-1.5">
+                Date of Birth (18+ only) <span className="text-destructive">*</span>
+              </label>
+              <input
+                type="date"
+                required
+                value={dateOfBirth}
+                onChange={(e) => setDateOfBirth(e.target.value)}
+                className="w-full rounded-xl border border-hairline bg-white p-2.5 text-xs text-night outline-none focus:border-electric"
+              />
+            </div>
+          </div>
+
+          {/* Document Uploads Row */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            {/* Front NID */}
+            <div className="rounded-2xl border border-dashed border-hairline p-4 text-center bg-mist/40">
+              <p className="text-xs font-bold text-night mb-1">NID Front Side <span className="text-destructive">*</span></p>
+              <p className="text-[11px] text-slate-text mb-3">Clear photo showing your photo and NID number</p>
+              {frontUrl ? (
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-emerald-500/40">
+                  <img src={frontUrl} alt="NID Front" className="h-full w-full object-cover" />
+                  <span className="absolute bottom-1 right-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    Uploaded
+                  </span>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center h-24 rounded-xl border border-hairline bg-white cursor-pointer hover:bg-mist">
+                  <Upload size={18} className="text-electric mb-1" />
+                  <span className="text-xs font-bold text-electric">
+                    {uploadingFront ? "Uploading..." : "Upload Front"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], setFrontUrl, setUploadingFront)}
+                  />
+                </label>
+              )}
+            </div>
+
+            {/* Back NID */}
+            <div className="rounded-2xl border border-dashed border-hairline p-4 text-center bg-mist/40">
+              <p className="text-xs font-bold text-night mb-1">NID Back Side <span className="text-destructive">*</span></p>
+              <p className="text-[11px] text-slate-text mb-3">Clear photo showing your address and barcode</p>
+              {backUrl ? (
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-emerald-500/40">
+                  <img src={backUrl} alt="NID Back" className="h-full w-full object-cover" />
+                  <span className="absolute bottom-1 right-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    Uploaded
+                  </span>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center h-24 rounded-xl border border-hairline bg-white cursor-pointer hover:bg-mist">
+                  <Upload size={18} className="text-electric mb-1" />
+                  <span className="text-xs font-bold text-electric">
+                    {uploadingBack ? "Uploading..." : "Upload Back"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], setBackUrl, setUploadingBack)}
+                  />
+                </label>
+              )}
+            </div>
+
+            {/* Live Selfie */}
+            <div className="rounded-2xl border border-dashed border-hairline p-4 text-center bg-mist/40">
+              <p className="text-xs font-bold text-night mb-1">Liveness Selfie (Recommended)</p>
+              <p className="text-[11px] text-slate-text mb-3">Take a clear portrait photo of your face</p>
+              {selfieUrl ? (
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-emerald-500/40">
+                  <img src={selfieUrl} alt="Selfie" className="h-full w-full object-cover" />
+                  <span className="absolute bottom-1 right-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    Uploaded
+                  </span>
+                </div>
+              ) : (
+                <label className="flex flex-col items-center justify-center h-24 rounded-xl border border-hairline bg-white cursor-pointer hover:bg-mist">
+                  <Camera size={18} className="text-electric mb-1" />
+                  <span className="text-xs font-bold text-electric">
+                    {uploadingSelfie ? "Uploading..." : "Upload Selfie"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], setSelfieUrl, setUploadingSelfie)}
+                  />
+                </label>
+              )}
+            </div>
+          </div>
+
+          <p className="text-[11px] text-slate-text flex items-center gap-1.5">
+            <Lock size={13} className="text-electric shrink-0" />
+            Under Bangladesh Data Protection regulations, your NID documents are encrypted in private storage and never shown publicly.
+          </p>
+
+          {error && (
+            <div className="rounded-xl bg-danger-soft p-3 text-xs text-destructive flex items-center gap-2">
+              <AlertCircle size={15} />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {success && (
+            <div className="rounded-xl bg-verified-soft p-3 text-xs text-verified flex items-center gap-2">
+              <CheckCircle2 size={15} />
+              <span>{success}</span>
+            </div>
+          )}
+
+          <Button type="submit" disabled={submitting} className="font-bold">
+            {submitting ? "Submitting for Verification..." : "Submit NID for Verification"}
+          </Button>
+        </form>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,624 @@
+"use client";
+
+import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
+import {
+  ShieldCheck,
+  UserCheck,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  Eye,
+  Search,
+  Filter,
+  AlertCircle,
+  FileText,
+  UserRound,
+  ExternalLink,
+  ChevronRight,
+  ShieldAlert,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { formatTaka, timeAgo } from "@/lib/utils";
+
+interface VerificationItem {
+  _id: string;
+  userId: {
+    _id: string;
+    name: string;
+    email: string;
+    phone?: string;
+    identityStatus?: string;
+    bidderNumber?: number;
+    avatar?: string;
+  };
+  type: "identity" | "authority" | "inspection";
+  status: "pending" | "approved" | "rejected";
+  data: {
+    nidNumber?: string;
+    fullName?: string;
+    dateOfBirth?: string;
+    frontUrl?: string;
+    backUrl?: string;
+    selfieUrl?: string;
+    ownershipType?: string;
+    registrationNumber?: string;
+    authorityNote?: string;
+  };
+  rejectionReason?: string;
+  adminNotes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export default function AdminVerificationPage() {
+  const [requests, setRequests] = useState<VerificationItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<"pending" | "approved" | "rejected" | "all">("pending");
+  const [search, setSearch] = useState("");
+  const [selectedRequest, setSelectedRequest] = useState<VerificationItem | null>(null);
+
+  // Action state
+  const [actionBusy, setActionBusy] = useState(false);
+  const [rejectModalOpen, setRejectModalOpen] = useState(false);
+  const [rejectReason, setRejectReason] = useState("");
+  const [adminNote, setAdminNote] = useState("");
+  const [notice, setNotice] = useState<{ text: string; tone: "success" | "error" } | null>(null);
+
+  // Image modal state
+  const [previewImg, setPreviewImg] = useState<string | null>(null);
+
+  const loadRequests = useCallback(async () => {
+    try {
+      setLoading(true);
+      const url = activeTab === "all" ? "/api/admin/verification" : `/api/admin/verification?status=${activeTab}`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const d = await res.json();
+        setRequests(d.requests || []);
+      }
+    } catch (e) {
+      console.error("Failed to load requests", e);
+    } finally {
+      setLoading(false);
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    loadRequests();
+  }, [loadRequests]);
+
+  const handleApprove = async (reqItem: VerificationItem) => {
+    if (!confirm(`Approve NID verification for ${reqItem.userId?.name || "this user"}?`)) return;
+    setActionBusy(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/verification", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requestId: reqItem._id,
+          action: "approve",
+          notes: adminNote || "Identity & documents verified by staff.",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to approve verification.");
+
+      setNotice({ text: `Approved successfully! User assigned ${data.user?.bidderNumber ? `Bidder #${data.user.bidderNumber}` : "verified status"}.`, tone: "success" });
+      setSelectedRequest(null);
+      loadRequests();
+    } catch (e: any) {
+      setNotice({ text: e.message, tone: "error" });
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
+  const handleReject = async () => {
+    if (!selectedRequest) return;
+    if (!rejectReason.trim()) {
+      alert("Please specify a reason for rejection.");
+      return;
+    }
+    setActionBusy(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/verification", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requestId: selectedRequest._id,
+          action: "reject",
+          rejectionReason: rejectReason.trim(),
+          notes: adminNote,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to reject verification.");
+
+      setNotice({ text: "Verification rejected and user informed.", tone: "success" });
+      setRejectModalOpen(false);
+      setRejectReason("");
+      setSelectedRequest(null);
+      loadRequests();
+    } catch (e: any) {
+      setNotice({ text: e.message, tone: "error" });
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
+  const filtered = requests.filter((r) => {
+    if (!search.trim()) return true;
+    const q = search.toLowerCase();
+    return (
+      r.userId?.name?.toLowerCase().includes(q) ||
+      r.userId?.email?.toLowerCase().includes(q) ||
+      r.userId?.phone?.includes(q) ||
+      r.data?.nidNumber?.includes(q)
+    );
+  });
+
+  return (
+    <div className="space-y-6 p-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-verified-soft text-verified">
+              <ShieldCheck size={22} />
+            </span>
+            <h1 className="text-2xl font-black tracking-tight text-night">NID &amp; KYC Verification Queue</h1>
+          </div>
+          <p className="mt-1 text-sm text-slate-text">
+            Review National ID cards, selfie verification, and seller authority documents to enforce trust.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" onClick={() => loadRequests()} disabled={loading}>
+            Refresh Queue
+          </Button>
+        </div>
+      </div>
+
+      {notice && (
+        <div
+          className={`flex items-center gap-3 rounded-2xl p-4 text-sm font-semibold ${
+            notice.tone === "success"
+              ? "border border-verified/20 bg-verified-soft text-verified"
+              : "border border-destructive/20 bg-danger-soft text-destructive"
+          }`}
+        >
+          {notice.tone === "success" ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
+          <span>{notice.text}</span>
+        </div>
+      )}
+
+      {/* Tabs and Search Bar */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex rounded-2xl bg-mist p-1">
+          {(["pending", "approved", "rejected", "all"] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setActiveTab(t)}
+              className={`rounded-xl px-4 py-2 text-xs font-bold capitalize transition-colors ${
+                activeTab === t ? "bg-white text-night shadow-soft" : "text-slate-text hover:text-night"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-72">
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-text" />
+          <input
+            type="text"
+            placeholder="Search name, NID, phone..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="field w-full pl-9 text-xs"
+          />
+        </div>
+      </div>
+
+      {/* Main Grid View */}
+      {loading ? (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="skeleton h-48 rounded-3xl" />
+          ))}
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="rounded-3xl border border-hairline bg-white p-12 text-center shadow-soft">
+          <UserCheck size={36} className="mx-auto text-slate-text opacity-40" />
+          <h3 className="mt-3 text-lg font-bold text-night">No verification requests found</h3>
+          <p className="mt-1 text-sm text-slate-text">
+            {activeTab === "pending"
+              ? "All clear! There are no pending NID or seller authority reviews in the queue."
+              : `No requests with status “${activeTab}”.`}
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((item) => (
+            <div
+              key={item._id}
+              className="flex flex-col justify-between rounded-3xl border border-hairline bg-white p-5 shadow-soft transition-all hover:border-electric/30 hover:shadow-float"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-11 items-center justify-center rounded-2xl bg-haze text-electric font-black text-sm">
+                      {item.userId?.name ? item.userId.name.charAt(0).toUpperCase() : "U"}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-night leading-snug">{item.userId?.name || "Unknown User"}</h4>
+                      <p className="text-xs text-slate-text">{item.userId?.email}</p>
+                    </div>
+                  </div>
+
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize ${
+                      item.status === "approved"
+                        ? "bg-verified-soft text-verified"
+                        : item.status === "rejected"
+                        ? "bg-danger-soft text-destructive"
+                        : "bg-warning-soft text-warning"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-1.5 rounded-2xl bg-mist/60 p-3 text-xs">
+                  <div className="flex justify-between">
+                    <span className="text-slate-text">Type:</span>
+                    <span className="font-semibold text-night capitalize">{item.type} Check</span>
+                  </div>
+                  {item.data?.nidNumber && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-text">NID Number:</span>
+                      <span className="font-mono font-bold text-night tracking-wider">{item.data.nidNumber}</span>
+                    </div>
+                  )}
+                  {item.data?.dateOfBirth && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-text">DOB:</span>
+                      <span className="font-medium text-night">
+                        {new Date(item.data.dateOfBirth).toLocaleDateString("en-GB")}
+                      </span>
+                    </div>
+                  )}
+                  {item.userId?.phone && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-text">Phone:</span>
+                      <span className="font-medium text-night">{item.userId.phone}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span className="text-slate-text">Submitted:</span>
+                    <span className="text-slate-text">{timeAgo(item.createdAt)}</span>
+                  </div>
+                </div>
+
+                {/* Thumbnails */}
+                <div className="mt-4 flex gap-2">
+                  {item.data?.frontUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewImg(item.data.frontUrl!)}
+                      className="group relative aspect-[3/2] w-1/3 overflow-hidden rounded-xl border border-hairline bg-mist"
+                    >
+                      <Image
+                        src={item.data.frontUrl}
+                        alt="NID Front"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        Front
+                      </span>
+                    </button>
+                  )}
+                  {item.data?.backUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewImg(item.data.backUrl!)}
+                      className="group relative aspect-[3/2] w-1/3 overflow-hidden rounded-xl border border-hairline bg-mist"
+                    >
+                      <Image
+                        src={item.data.backUrl}
+                        alt="NID Back"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        Back
+                      </span>
+                    </button>
+                  )}
+                  {item.data?.selfieUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewImg(item.data.selfieUrl!)}
+                      className="group relative aspect-[3/2] w-1/3 overflow-hidden rounded-xl border border-hairline bg-mist"
+                    >
+                      <Image
+                        src={item.data.selfieUrl}
+                        alt="Selfie"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/40 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        Selfie
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                {item.rejectionReason && (
+                  <p className="mt-3 text-xs text-destructive bg-danger-soft/60 p-2 rounded-xl">
+                    <strong>Rejection reason:</strong> {item.rejectionReason}
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-5 pt-3 border-t border-hairline flex gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="grow text-xs"
+                  onClick={() => setSelectedRequest(item)}
+                >
+                  <Eye size={14} className="mr-1" /> Inspect Details
+                </Button>
+
+                {item.status === "pending" && (
+                  <Button
+                    size="sm"
+                    className="bg-verified hover:bg-verified-deep text-white text-xs shrink-0"
+                    disabled={actionBusy}
+                    onClick={() => handleApprove(item)}
+                  >
+                    <CheckCircle2 size={14} className="mr-1" /> Approve
+                  </Button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Details & Action Modal */}
+      <Dialog open={!!selectedRequest && !rejectModalOpen} onOpenChange={(o) => !o && setSelectedRequest(null)}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          {selectedRequest && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-xl font-bold flex items-center gap-2">
+                  <ShieldCheck className="text-electric" size={24} />
+                  Verification Details: {selectedRequest.userId?.name}
+                </DialogTitle>
+                <DialogDescription>
+                  Submitted on {new Date(selectedRequest.createdAt).toLocaleString("en-GB")}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-5 p-2">
+                <div className="grid grid-cols-2 gap-4 rounded-2xl bg-mist p-4 text-xs">
+                  <div>
+                    <p className="text-slate-text">Full Name</p>
+                    <p className="font-bold text-night text-sm mt-0.5">{selectedRequest.userId?.name}</p>
+                  </div>
+                  <div>
+                    <p className="text-slate-text">Email Address</p>
+                    <p className="font-semibold text-night text-sm mt-0.5">{selectedRequest.userId?.email}</p>
+                  </div>
+                  <div>
+                    <p className="text-slate-text">National ID (NID)</p>
+                    <p className="font-mono font-bold text-night text-sm mt-0.5 tracking-wider">
+                      {selectedRequest.data?.nidNumber || "N/A"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-text">Date of Birth</p>
+                    <p className="font-semibold text-night text-sm mt-0.5">
+                      {selectedRequest.data?.dateOfBirth
+                        ? new Date(selectedRequest.data.dateOfBirth).toLocaleDateString("en-GB")
+                        : "N/A"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-text">Phone Number</p>
+                    <p className="font-semibold text-night text-sm mt-0.5">{selectedRequest.userId?.phone || "None"}</p>
+                  </div>
+                  <div>
+                    <p className="text-slate-text">Current User Status</p>
+                    <p className="font-semibold text-night text-sm mt-0.5 capitalize">
+                      {selectedRequest.userId?.identityStatus || "unverified"}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Documents Visual Viewer */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-text mb-3">
+                    Uploaded Document Scans
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {selectedRequest.data?.frontUrl && (
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-semibold text-slate-text">NID Front Side</p>
+                        <div
+                          onClick={() => setPreviewImg(selectedRequest.data.frontUrl!)}
+                          className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline cursor-pointer hover:opacity-90"
+                        >
+                          <Image
+                            src={selectedRequest.data.frontUrl}
+                            alt="NID Front"
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+                    {selectedRequest.data?.backUrl && (
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-semibold text-slate-text">NID Back Side</p>
+                        <div
+                          onClick={() => setPreviewImg(selectedRequest.data.backUrl!)}
+                          className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline cursor-pointer hover:opacity-90"
+                        >
+                          <Image
+                            src={selectedRequest.data.backUrl}
+                            alt="NID Back"
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+                    {selectedRequest.data?.selfieUrl && (
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-semibold text-slate-text">Live Photo / Selfie</p>
+                        <div
+                          onClick={() => setPreviewImg(selectedRequest.data.selfieUrl!)}
+                          className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-hairline cursor-pointer hover:opacity-90"
+                        >
+                          <Image
+                            src={selectedRequest.data.selfieUrl}
+                            alt="Selfie"
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Admin review note */}
+                <div>
+                  <label className="field-label text-xs">Internal Verification Note (Optional)</label>
+                  <input
+                    type="text"
+                    className="field w-full text-xs"
+                    placeholder="e.g. Checked against Election Commission smart card database format"
+                    value={adminNote}
+                    onChange={(e) => setAdminNote(e.target.value)}
+                  />
+                </div>
+
+                {/* Modal Footer Actions */}
+                <div className="flex items-center justify-end gap-2 pt-4 border-t border-hairline">
+                  <Button variant="secondary" onClick={() => setSelectedRequest(null)}>
+                    Close
+                  </Button>
+
+                  {selectedRequest.status === "pending" && (
+                    <>
+                      <Button
+                        variant="secondary"
+                        className="text-destructive hover:bg-danger-soft border-destructive/20"
+                        onClick={() => setRejectModalOpen(true)}
+                        disabled={actionBusy}
+                      >
+                        <XCircle size={15} className="mr-1.5" /> Reject Request
+                      </Button>
+                      <Button
+                        className="bg-verified hover:bg-verified-deep text-white"
+                        onClick={() => handleApprove(selectedRequest)}
+                        disabled={actionBusy}
+                      >
+                        <CheckCircle2 size={15} className="mr-1.5" /> Approve &amp; Assign Bidder ID
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Reject Reason Modal */}
+      <Dialog open={rejectModalOpen} onOpenChange={(o) => !o && setRejectModalOpen(false)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-bold flex items-center gap-2 text-destructive">
+              <ShieldAlert size={20} /> Reject NID Verification
+            </DialogTitle>
+            <DialogDescription>
+              Specify why this submission is rejected. The user will see this message and be allowed to re-upload.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 p-2">
+            <div>
+              <label className="field-label text-xs">Reason for Rejection *</label>
+              <select
+                className="field w-full text-xs mb-2"
+                onChange={(e) => setRejectReason(e.target.value)}
+                value={rejectReason}
+              >
+                <option value="">Select a common reason...</option>
+                <option value="Image is too blurry or unreadable. Please upload a clear scan or high-res photo.">
+                  Blurry or unreadable photo
+                </option>
+                <option value="Name on NID does not match the account full name.">
+                  Name mismatch with account
+                </option>
+                <option value="Date of birth indicates the user is under 18 years old.">
+                  Under 18 years old
+                </option>
+                <option value="Selfie does not match the face on the National ID card.">
+                  Selfie mismatch with NID photo
+                </option>
+                <option value="Both front and back of the NID card must be provided.">
+                  Missing front or back of card
+                </option>
+                <option value="Invalid or expired document format.">
+                  Invalid document format
+                </option>
+              </select>
+
+              <textarea
+                className="field w-full text-xs min-h-[80px]"
+                placeholder="Or type a custom explanation..."
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2 border-t border-hairline">
+              <Button variant="secondary" onClick={() => setRejectModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                className="bg-destructive hover:bg-[#b91c1c] text-white"
+                onClick={handleReject}
+                disabled={actionBusy || !rejectReason.trim()}
+              >
+                Confirm Rejection
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Full Image Preview Zoom Modal */}
+      <Dialog open={!!previewImg} onOpenChange={(o) => !o && setPreviewImg(null)}>
+        <DialogContent className="max-w-3xl p-2 bg-black/95 border-none">
+          {previewImg && (
+            <div className="relative aspect-[16/10] w-full">
+              <Image src={previewImg} alt="Enlarged document" fill className="object-contain" />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

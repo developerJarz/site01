@@ -24,3 +24,40 @@ resizing and lossy compression are not mathematically lossless.
 The Cloudinary hostname is allowed in `next.config.ts` and `netlify.toml`.
 If you change the cloud name, update the Cloudinary path in `next.config.ts`
 and `src/components/CarImage.tsx` as well. No unsigned upload preset is needed.
+
+## Bidding and buyer verification
+
+Sellers can turn on bidding per car (Dashboard → My listings → Bidding, or right after posting).
+Buyers verify with an NID or driving licence at `/account/verification`; staff review it at
+Admin → Buyer verification. Vehicle paper checks are a separate system.
+
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `IDENTITY_ENCRYPTION_KEY` | 32 random bytes, base64. Encrypts document numbers and dates of birth (AES-256-GCM). |
+| `IDENTITY_HASH_KEY` | 32 random bytes, base64. Keyed hash used to spot one document on two accounts. |
+| `CRON_SECRET` | Long random string. Protects `/api/cron/auctions`; the Netlify scheduled function sends it. |
+
+Generate keys with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+Without the two identity keys, verification submissions are refused (nothing falls back to a default
+key). Keep them safe: losing `IDENTITY_ENCRYPTION_KEY` makes stored numbers unreadable.
+
+### Lifecycle
+
+Auctions start and close on their own: every read settles an overdue auction, and
+`netlify/functions/auction-sweep.mts` calls `/api/cron/auctions` every minute to close auctions,
+expire offers and seller decisions, expire verifications and delete identity images past retention.
+A winning bid is never a completed sale: the seller accepts it, a deal room opens, and the auction
+becomes SOLD only when the deal room is completed.
+
+### Tests
+
+- `npm test`: unit tests (no database).
+- `npm run test:integration`: bidding, concurrency, settlement and verification tests against a
+  throwaway in-memory MongoDB replica set. They never read `.env` and refuse non-local databases.
+
+### Upgrading from the earlier draft
+
+Run `npm run migrate:bidding` (dry run) and then `npm run migrate:bidding -- --apply` once. It maps
+old auction/bid statuses and removes the draft's plaintext NID fields from user records.

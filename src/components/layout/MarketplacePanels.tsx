@@ -1,5 +1,6 @@
 "use client";
 
+import { NotificationFeed } from "./NotificationFeed";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { ArrowRight, Bell, GitCompareArrows, Heart, Loader2, MessageSquare, ShieldCheck, Trash2, X } from "lucide-react";
@@ -212,27 +213,32 @@ function NotificationsPanel({ unread }: { unread: number }) {
     <>
       <DialogHeader>
         <DialogTitle>Notifications</DialogTitle>
-        <DialogDescription>Messages from buyers and sellers.</DialogDescription>
+        <DialogDescription>Messages, bids, offers and verification updates.</DialogDescription>
       </DialogHeader>
-      <div className="grow overflow-y-auto p-4">
+      <div className="grow space-y-4 overflow-y-auto p-4">
         {status !== "authenticated" ? (
-          status === "loading" ? <PanelLoading /> : <SignInPrompt title="Stay in the loop" body="Sign in to get messages from sellers and buyers as they arrive." />
-        ) : unread > 0 ? (
-          <Link href="/dashboard/messages" className="flex items-center gap-3 rounded-2xl border border-electric/20 bg-haze/60 p-4 hover:bg-haze">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-electric text-white"><MessageSquare size={20} aria-hidden /></span>
-            <span className="grow">
-              <span className="block font-semibold">{unread} unread {unread === 1 ? "message" : "messages"}</span>
-              <span className="block text-sm text-slate-text">Open your inbox to reply</span>
-            </span>
-            <ArrowRight size={18} className="text-electric" aria-hidden />
-          </Link>
+          status === "loading" ? <PanelLoading /> : <SignInPrompt title="Stay in the loop" body="Sign in to get messages, bid updates and offers as they arrive." />
         ) : (
-          <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-haze text-electric"><Bell size={24} aria-hidden /></span>
-            <p className="mt-5 font-semibold">You&apos;re all caught up</p>
-            <p className="mt-1 text-sm text-slate-text">New messages will show here.</p>
-            <Button asChild variant="secondary" className="mt-5"><Link href="/dashboard/messages">Go to messages</Link></Button>
-          </div>
+          <>
+            {unread > 0 && (
+              <Link href="/dashboard/messages" className="flex items-center gap-3 rounded-2xl border border-electric/20 bg-haze/60 p-4 hover:bg-haze">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-electric text-white"><MessageSquare size={20} aria-hidden /></span>
+                <span className="grow">
+                  <span className="block font-semibold">{unread} unread {unread === 1 ? "message" : "messages"}</span>
+                  <span className="block text-sm text-slate-text">Open your inbox to reply</span>
+                </span>
+                <ArrowRight size={18} className="text-electric" aria-hidden />
+              </Link>
+            )}
+            <NotificationFeed />
+            {unread === 0 && (
+              <div className="flex flex-col items-center px-6 py-8 text-center">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-haze text-electric"><Bell size={22} aria-hidden /></span>
+                <p className="mt-4 text-sm font-semibold">No unread messages</p>
+                <Button asChild variant="secondary" size="sm" className="mt-4"><Link href="/dashboard/messages">Go to messages</Link></Button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </>

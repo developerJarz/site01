@@ -3,12 +3,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  BadgeCheck, CalendarDays, Car, Check, Eye, Flag, Fuel, Gauge, MapPin, Palette, Settings2, ShieldAlert, ShieldCheck, Sparkles, Wrench,
+  BadgeCheck, CalendarDays, Car, Check, Eye, Fuel, Gauge, MapPin, Palette, Settings2, ShieldAlert, ShieldCheck, Sparkles, Wrench,
 } from "lucide-react";
 import { connectToDatabase } from "@/lib/db";
 import { Listing } from "@/lib/models/Listing";
+import { Auction } from "@/lib/models/Auction";
+import { publicAuction } from "@/lib/auction/rules";
 import "@/lib/models/User";
 import { SellerContactCard } from "@/components/SellerContactCard";
+import { VerificationDrawer } from "@/components/verification/VerificationDrawer";
+import { AuctionBiddingPanel } from "@/components/auction/AuctionBiddingPanel";
+import { ReportListingModal } from "@/components/car/ReportListingModal";
+import { VehiclePassport } from "@/components/car/VehiclePassport";
 import { fuelLabel } from "@/lib/fuel";
 import { UserAvatar } from "@/components/UserAvatar";
 import { CarCard, CONDITION_LABEL, FUEL_LABEL, GEAR_LABEL, Price, type CarCardData } from "@/components/CarCard";
@@ -31,12 +37,25 @@ const label = (map: Record<string, string>, v?: string) => (v ? map[v] || v.char
 const getCar = cache(async (slug: string) => {
   const decoded = decodeURIComponent(slug || "");
   await connectToDatabase();
-  return (await Listing.findOne({
+  const car = (await Listing.findOne({
     $or: [{ slug: decoded }, { slug }, { slug: { $regex: new RegExp(`^${escapeRegex(decoded)}$`, "i") } }],
   })
     .select({ documents: 0 })
     .populate("sellerId", "name role isVerified dealershipName city createdAt avatar")
     .lean()) as any;
+
+  if (!car) return null;
+
+  // The bidding panel shows the car's latest auction unless it was cancelled or closed unsold.
+  const auction = await Auction.findOne({ listingId: car._id, status: { $nin: ["CANCELLED", "UNSOLD", "DRAFT"] } })
+    .select("+reservePrice")
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return {
+    ...car,
+    auctionData: auction ? publicAuction(auction, new Date()) : null,
+  };
 });
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -184,8 +203,25 @@ export default async function CarDetailsPage(props: { params: Promise<{ slug: st
 
         <header className="mt-5 flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 mb-2">
+              <VerificationDrawer
+                car={{
+                  title: car.title,
+                  paperVerified: car.paperVerified,
+                  paperVerifiedAt: car.paperVerifiedAt,
+                  paperVerificationNote: car.paperVerificationNote,
+                  ownerAuthorityVerified: car.ownerAuthorityVerified,
+                  ownerAuthorityVerifiedAt: car.ownerAuthorityVerifiedAt,
+                  ownerAuthorityNote: car.ownerAuthorityNote,
+                  ownershipType: car.ownershipType,
+                  taxTokenExpiry: car.taxTokenExpiry,
+                  fitnessExpiry: car.fitnessExpiry,
+                  inspection: car.inspection,
+                  seller: seller ? { name: seller.name, isVerified: seller.isVerified, role: seller.role } : undefined,
+                }}
+              />
+            </div>
             <div className="flex flex-wrap gap-1.5">
-              {car.paperVerified && <Badge variant="verified" className="border border-verified/20"><ShieldCheck aria-hidden /> Paper Verified</Badge>}
               {car.featured && <Badge><Sparkles aria-hidden /> Featured</Badge>}
               {hotDeal && !isSold && <Badge variant="hot">Hot Deal</Badge>}
               {car.condition && <Badge variant="soft">{label(CONDITION_LABEL, car.condition)}</Badge>}
@@ -254,6 +290,8 @@ export default async function CarDetailsPage(props: { params: Promise<{ slug: st
               </section>
             )}
 
+            <VehiclePassport car={car} />
+
             <section aria-labelledby="papers-heading"
               className={cn("rounded-3xl border p-6", car.paperVerified ? "border-verified/20 bg-verified-soft" : "border-hairline bg-mist")}>
               <h2 id="papers-heading" className="flex items-center gap-2.5 text-lg font-bold text-night">
@@ -271,6 +309,15 @@ export default async function CarDetailsPage(props: { params: Promise<{ slug: st
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            {car.auctionData && (
+              <AuctionBiddingPanel
+                auctionId={car.auctionData._id}
+                listingId={car._id.toString()}
+                askingPrice={car.price}
+                initial={car.auctionData}
+              />
+            )}
+
             <div id="contact" className="scroll-mt-36 rounded-3xl border border-hairline bg-white p-6 shadow-float">
               <p className="text-sm font-semibold text-slate-text">Asking price</p>
               <Price value={car.price} size="lg" className="mt-2 !text-electric" />
@@ -312,10 +359,9 @@ export default async function CarDetailsPage(props: { params: Promise<{ slug: st
                   <li key={tip} className="flex gap-2.5"><Check size={16} className="mt-1 shrink-0 text-electric" strokeWidth={3} aria-hidden />{tip}</li>
                 ))}
               </ul>
-              <Link href={`/contact?topic=report&listing=${encodeURIComponent(car.slug)}`}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-text hover:text-destructive">
-                <Flag size={14} aria-hidden /> Report this listing
-              </Link>
+              <div className="mt-4 pt-3 border-t border-hairline">
+                <ReportListingModal listingId={car._id.toString()} carTitle={car.title} />
+              </div>
             </div>
           </aside>
         </div>

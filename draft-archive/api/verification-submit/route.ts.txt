@@ -1,0 +1,158 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { connectToDatabase } from "@/lib/db";
+import { User } from "@/lib/models/User";
+import { VerificationRequest } from "@/lib/models/VerificationRequest";
+
+export async function POST(req: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Sign in to verify your identity." }, { status: 401 });
+    }
+
+    const userId = (session.user as { id?: string }).id;
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Missing verification details." }, { status: 400 });
+    }
+
+    const { nidNumber, fullName, dateOfBirth, frontUrl, backUrl, selfieUrl } = body as {
+      nidNumber?: string;
+      fullName?: string;
+      dateOfBirth?: string;
+      frontUrl?: string;
+      backUrl?: string;
+      selfieUrl?: string;
+    };
+
+    if (!nidNumber || !nidNumber.trim()) {
+      return NextResponse.json({ error: "National ID (NID) number is required." }, { status: 400 });
+    }
+
+    const cleanNid = nidNumber.trim().replace(/\s+/g, "");
+    if (!/^\d{10}$|^\d{13}$|^\d{17}$/.test(cleanNid)) {
+      return NextResponse.json(
+        { error: "Please enter a valid 10-digit Smart NID or 13/17-digit Bangladesh NID." },
+        { status: 400 }
+      );
+    }
+
+    if (!frontUrl || !backUrl) {
+      return NextResponse.json(
+        { error: "Both front and back images of your NID are required." },
+        { status: 400 }
+      );
+    }
+
+    if (!dateOfBirth) {
+      return NextResponse.json({ error: "Date of birth is required for 18+ eligibility." }, { status: 400 });
+    }
+
+    const dob = new Date(dateOfBirth);
+    const ageDiffMs = Date.now() - dob.getTime();
+    const ageDate = new Date(ageDiffMs);
+    const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+    if (age < 18) {
+      return NextResponse.json(
+        { error: "You must be at least 18 years old to verify your account and participate in bidding." },
+        { status: 400 }
+      );
+    }
+
+    await connectToDatabase();
+
+    // Anti-fraud: Duplicate NID check
+    const existingNidOwner = await User.findOne({
+      _id: { $ne: userId },
+      nidNumber: cleanNid,
+      identityStatus: "approved",
+    }).select("_id").lean();
+
+    if (existingNidOwner) {
+      return NextResponse.json(
+        { error: "This NID number is already verified with another account. Please contact support." },
+        { status: 409 }
+      );
+    }
+
+    // Upsert verification request
+    const request = await VerificationRequest.findOneAndUpdate(
+      { userId, type: "identity" },
+      {
+        nidNumber: cleanNid,
+        fullName: fullName?.trim() || session.user.name,
+        dateOfBirth: dob,
+        frontUrl,
+        backUrl,
+        selfieUrl: selfieUrl || "",
+        status: "pending",
+        rejectionReason: "",
+      },
+      { upsert: true, new: true }
+    );
+
+    await User.findByIdAndUpdate(userId, {
+      identityStatus: "pending",
+      nidNumber: cleanNid,
+      dateOfBirth: dob,
+      nidFront: frontUrl,
+      nidBack: backUrl,
+      selfie: selfieUrl || "",
+    });
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Identity verification submitted successfully. Our verification team will review your NID within 24 hours.",
+        status: "pending",
+      },
+      { status: 200 }
+    );
+  } catch (err: any) {
+    console.error("Verification submit error:", err);
+    return NextResponse.json({ error: err.message || "Something went wrong." }, { status: 500 });
+  }
+}
+
+export async function GET(req: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Sign in to check verification status." }, { status: 401 });
+    }
+
+    const userId = (session.user as { id?: string }).id;
+    await connectToDatabase();
+
+    const user = await User.findById(userId)
+      .select("isVerified identityStatus nidNumber dateOfBirth canBid canSell identityVerifiedAt identityRejectionReason bidderNumber")
+      .lean();
+
+    if (!user) return NextResponse.json({ error: "User not found." }, { status: 404 });
+
+    const request = await VerificationRequest.findOne({ userId, type: "identity" })
+      .select("status rejectionReason adminNotes createdAt updatedAt")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return NextResponse.json(
+      {
+        user: {
+          isVerified: user.isVerified,
+          identityStatus: user.identityStatus || "unsubmitted",
+          canBid: !!user.canBid,
+          canSell: !!user.canSell,
+          verifiedAt: user.identityVerifiedAt,
+          rejectionReason: user.identityRejectionReason,
+          bidderNumber: user.bidderNumber ? `Bidder #${user.bidderNumber}` : undefined,
+        },
+        request,
+      },
+      { status: 200 }
+    );
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

@@ -8,6 +8,8 @@ import { Favorite } from "@/lib/models/Favorite";
 import { NewsletterSubscriber } from "@/lib/models/NewsletterSubscriber";
 import { ContactMessage } from "@/lib/models/ContactMessage";
 import { requireAdmin } from "@/lib/admin-auth";
+import { BidderVerification } from "@/lib/models/BidderVerification";
+import { Auction } from "@/lib/models/Auction";
 import { listingImageUrl } from "@/lib/utils";
 
 const withThumb = <T extends { _id: unknown; thumb?: string }>(r: T) => ({ ...r, thumb: listingImageUrl(r._id, r.thumb) });
@@ -47,12 +49,14 @@ export async function GET(req: NextRequest) {
 
     // Lightweight counts for the admin sidebar badges.
     if (req.nextUrl.searchParams.get("summary") === "1") {
-      const [pendingListings, paperAwaiting, newMessages] = await Promise.all([
+      const [pendingListings, paperAwaiting, newMessages, pendingVerifications, liveAuctions] = await Promise.all([
         Listing.countDocuments({ status: "pending" }),
         Listing.countDocuments({ paperVerified: { $ne: true }, "documents.0": { $exists: true }, status: { $ne: "removed" } }),
         ContactMessage.countDocuments({ status: "new" }),
+        auth.can("kyc.manage") ? BidderVerification.countDocuments({ status: { $in: ["PENDING", "UNDER_REVIEW"] } }) : 0,
+        auth.can("auctions.manage") ? Auction.countDocuments({ status: "ACTIVE" }) : 0,
       ]);
-      return NextResponse.json({ pendingListings, paperAwaiting, newMessages });
+      return NextResponse.json({ pendingListings, paperAwaiting, newMessages, pendingVerifications, liveAuctions });
     }
     if (!auth.can("dashboard.view")) {
       return NextResponse.json({ error: "Your role doesn't include the dashboard." }, { status: 403 });

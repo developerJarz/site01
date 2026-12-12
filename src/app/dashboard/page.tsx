@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
-  AlertCircle, ArrowRight, BadgeCheck, Car, ChartNoAxesColumn, CheckCircle2, Clock, Eye, Heart, Loader2, MessageSquare, Pencil,
-  Plus, RotateCcw, Search, ShieldCheck, ShieldHalf, Tag, Trash2, UserRound,
+  AlertCircle, ArrowRight, BadgeCheck, Car, ChartNoAxesColumn, CheckCircle2, Clock, Eye, Gavel, Heart, Loader2, MessageSquare, Pencil,
+  Plus, RotateCcw, Search, ShieldCheck, ShieldHalf, Tag, Trash2, TrendingUp, UserRound,
 } from "lucide-react";
 import { CarImage } from "@/components/CarImage";
 import { UserAvatar } from "@/components/UserAvatar";
@@ -16,6 +16,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Alert, CONTAINER, EmptyState } from "@/components/ui/page";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TrafficDashboard } from "@/components/analytics/TrafficDashboard";
+import { VerificationCenter } from "@/components/verification/VerificationCenter";
+import { BidsManager } from "@/components/dashboard/BidsManager";
+import { SellerAuctions } from "@/components/dashboard/SellerAuctions";
 import { useMarketplace } from "@/context/MarketplaceContext";
 import { useUnreadCount } from "@/components/layout/useUnreadCount";
 import { cn, formatLakh, formatTaka, timeAgo } from "@/lib/utils";
@@ -57,7 +60,7 @@ const TABS = [
   { value: "sold", label: "Sold" },
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
-type View = "performance" | "listings";
+type View = "performance" | "listings" | "verification" | "bids" | "offers";
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
@@ -79,6 +82,12 @@ export default function DashboardPage() {
   useEffect(() => {
     if (status === "unauthenticated") router.replace("/login?callbackUrl=%2Fdashboard");
   }, [status, router]);
+
+  // Notification links open a section directly, e.g. /dashboard?view=bids.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("view");
+    if (wanted && ["performance", "listings", "verification", "bids", "offers"].includes(wanted)) setView(wanted as View);
+  }, []);
 
   const load = useCallback(async () => {
     setError("");
@@ -206,9 +215,12 @@ export default function DashboardPage() {
         {error && <Alert>{error}</Alert>}
 
         <Tabs value={view} onValueChange={(v) => setView(v as View)} className="gap-6">
-          <TabsList aria-label="Dashboard sections">
-            <TabsTrigger value="performance"><ChartNoAxesColumn aria-hidden /> Performance</TabsTrigger>
-            <TabsTrigger value="listings"><Car aria-hidden /> My listings <span className="tabular text-slate-text">{counts.all}</span></TabsTrigger>
+          <TabsList aria-label="Dashboard sections" className="flex-wrap h-auto gap-1.5 p-1.5">
+            <TabsTrigger value="performance"><ChartNoAxesColumn size={15} aria-hidden /> Performance</TabsTrigger>
+            <TabsTrigger value="listings"><Car size={15} aria-hidden /> My listings <span className="tabular text-slate-text">{counts.all}</span></TabsTrigger>
+            <TabsTrigger value="verification"><ShieldCheck size={15} aria-hidden /> Identity</TabsTrigger>
+            <TabsTrigger value="bids"><Gavel size={15} aria-hidden /> My Bids</TabsTrigger>
+            <TabsTrigger value="offers"><TrendingUp size={15} aria-hidden /> Selling: bids &amp; offers</TabsTrigger>
           </TabsList>
 
           <TabsContent value="performance">
@@ -281,6 +293,9 @@ export default function DashboardPage() {
                       {l.status !== "removed" && (
                         <Button size="sm" variant="ghost" onClick={() => setEditing(l)}><Pencil size={14} aria-hidden /> Price</Button>
                       )}
+                      {(l.status === "active" || l.status === "pending") && (
+                        <Button asChild size="sm" variant="ghost"><Link href={`/dashboard/my-listings/${l._id}/bids`}><Gavel size={14} aria-hidden /> Bidding</Link></Button>
+                      )}
                       <Button size="sm" variant="ghost" onClick={() => setDeleting(l)} className="hover:bg-danger-soft hover:text-destructive"><Trash2 size={14} aria-hidden /> Delete</Button>
                     </div>
                   </li>
@@ -293,6 +308,10 @@ export default function DashboardPage() {
             <div className="rounded-3xl border border-hairline bg-white p-5 shadow-soft">
               <h2 className="text-base font-bold">Shortcuts</h2>
               <ul className="mt-3 space-y-1">
+                <Shortcut onClick={() => setView("verification")} icon={ShieldCheck} label="Identity verification" />
+                <Shortcut onClick={() => setView("bids")} icon={Gavel} label="My bids &amp; auctions" />
+                <Shortcut onClick={() => setView("offers")} icon={TrendingUp} label="Bids on my cars" />
+                <Shortcut href="/auctions" icon={Gavel} label="Browse live auctions" />
                 <Shortcut href="/dashboard/messages" icon={MessageSquare} label="Messages" hint={unread ? `${unread} unread` : undefined} />
                 <Shortcut onClick={() => openPanel("saved")} icon={Heart} label="Saved cars" hint={favoriteIds.length ? String(favoriteIds.length) : undefined} />
                 <Shortcut href="/cars" icon={Search} label="Browse cars" />
@@ -307,6 +326,18 @@ export default function DashboardPage() {
             </div>
           </aside>
         </div>
+          </TabsContent>
+
+          <TabsContent value="verification">
+            <div className="max-w-3xl"><VerificationCenter /></div>
+          </TabsContent>
+
+          <TabsContent value="bids">
+            <BidsManager />
+          </TabsContent>
+
+          <TabsContent value="offers">
+            <SellerAuctions />
           </TabsContent>
         </Tabs>
       </div>

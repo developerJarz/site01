@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { PageLoader } from "@/components/ui/brand-loader";
 import Link from "next/link";
+import { BiddingSetupForm } from "@/components/auction/BiddingSetupForm";
 import { useSession } from "next-auth/react";
 import axios from "axios";
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, Camera, Check, CheckCircle2, Clock, FileCheck2, FileText, ImagePlus, Loader2, Lock,
+  AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, Camera, Check, CheckCircle2, Clock, FileCheck2, Gavel, FileText, ImagePlus, Loader2, Lock,
   RotateCcw, ShieldCheck, Sparkles, Upload, X, Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,8 @@ export default function SellCarPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [progress, setProgress] = useState("");
-  const [result, setResult] = useState<{ status: string; slug: string } | null>(null);
+  const [result, setResult] = useState<{ status: string; slug: string; id?: string } | null>(null);
+  const [bidding, setBidding] = useState<"ask" | "done" | "skipped">("ask");
 
   // Photos upload in the background as soon as they're added (see lib/upload-client).
   const uploads = usePhotoUploads(maxPhotos);
@@ -139,7 +141,7 @@ export default function SellCarPage() {
         documents,
         ...(isStaff ? { contactPhone: contact.phone, contactWhatsApp: contact.whatsappSame ? contact.phone : contact.whatsapp } : {}),
       }, { timeout: 60_000 });
-      setResult({ status: res.data.status || res.data.listing?.status || "active", slug: res.data.listing?.slug });
+      setResult({ status: res.data.status || res.data.listing?.status || "active", slug: res.data.listing?.slug, id: res.data.listing?._id });
       setStep(4);
       formTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err: any) {
@@ -436,6 +438,17 @@ export default function SellCarPage() {
                   {docFiles.length > 0 && (
                     <p className="mt-5 flex max-w-md items-center gap-2 rounded-2xl bg-verified-soft px-4 py-3 text-left text-sm text-night">
                       <BadgeCheck size={20} className="shrink-0 text-verified" aria-hidden /> We&apos;re checking your papers. The Paper Verified badge appears once they pass.
+                    </p>
+                  )}
+                  {result.id && bidding === "ask" && (
+                    <div className="mt-8 w-full rounded-3xl border border-hairline bg-white p-5 text-left shadow-soft md:p-6">
+                      <BiddingSetupForm listingId={result.id} askingPrice={Number(form.price)} initialMode="fixed" fixedLabel="Keep it a normal listing"
+                        onSaved={() => setBidding("done")} onCancel={() => setBidding("skipped")} />
+                    </div>
+                  )}
+                  {bidding === "done" && (
+                    <p className="mt-6 flex max-w-md items-center gap-2 rounded-2xl bg-haze px-4 py-3 text-left text-sm text-night">
+                      <Gavel size={20} className="shrink-0 text-electric" aria-hidden /> Bidding is set up. {result.status === "active" ? "It starts at the time you chose." : "It starts automatically once your car is approved."} Manage it from your dashboard.
                     </p>
                   )}
                   <div className="mt-8 flex flex-wrap justify-center gap-2">

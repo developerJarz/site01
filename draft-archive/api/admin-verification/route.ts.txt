@@ -1,0 +1,149 @@
+import { NextResponse } from "next/server";
+import { connectToDatabase } from "@/lib/db";
+import { requireAdmin } from "@/lib/admin-auth";
+import { VerificationRequest } from "@/lib/models/VerificationRequest";
+import { User } from "@/lib/models/User";
+import { logActivity } from "@/lib/activity";
+
+export async function GET(req: Request) {
+  try {
+    const gate = await requireAdmin("kyc.manage", "papers.verify");
+    if (!gate.ok) return gate.response;
+
+    const { searchParams } = new URL(req.url);
+    const status = searchParams.get("status") || "pending";
+    const type = searchParams.get("type");
+
+    await connectToDatabase();
+
+    const query: any = {};
+    if (status !== "all") query.status = status;
+    if (type) query.type = type;
+
+    const requests = await VerificationRequest.find(query)
+      .populate("userId", "name email phone whatsappNumber avatar role createdAt")
+      .populate("reviewedBy", "name email")
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .lean();
+
+    const counts = {
+      pending: await VerificationRequest.countDocuments({ status: "pending" }),
+      approved: await VerificationRequest.countDocuments({ status: "approved" }),
+      rejected: await VerificationRequest.countDocuments({ status: "rejected" }),
+    };
+
+    return NextResponse.json({ requests, counts }, { status: 200 });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const gate = await requireAdmin("kyc.manage", "papers.verify");
+    if (!gate.ok) return gate.response;
+    const session = gate.session;
+
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Missing payload" }, { status: 400 });
+    }
+
+    const { requestId, action, rejectionReason, adminNotes } = body as {
+      requestId?: string;
+      action?: "approve" | "reject";
+      rejectionReason?: string;
+      adminNotes?: string;
+    };
+
+    if (!requestId || !action) {
+      return NextResponse.json({ error: "requestId and action are required." }, { status: 400 });
+    }
+
+    await connectToDatabase();
+
+    const request = await VerificationRequest.findById(requestId);
+    if (!request) {
+      return NextResponse.json({ error: "Verification request not found." }, { status: 404 });
+    }
+
+    const staffId = (session?.user as { id?: string })?.id;
+
+    if (action === "approve") {
+      // Find highest existing bidderNumber to assign next sequential ID
+      const maxBidder = await User.findOne({ bidderNumber: { $exists: true } })
+        .sort({ bidderNumber: -1 })
+        .select("bidderNumber")
+        .lean();
+      const nextBidderNumber = ((maxBidder as any)?.bidderNumber || 100) + 1;
+
+      request.status = "approved";
+      request.adminNotes = adminNotes || request.adminNotes || "";
+      request.rejectionReason = "";
+      if (staffId) request.reviewedBy = staffId as any;
+      request.reviewedAt = new Date();
+      await request.save();
+
+      const targetUser = await User.findById(request.userId);
+      if (targetUser) {
+        targetUser.identityStatus = "approved";
+        targetUser.isVerified = true;
+        targetUser.canBid = true;
+        if (!targetUser.bidderNumber) {
+          targetUser.bidderNumber = nextBidderNumber;
+        }
+        targetUser.identityVerifiedAt = new Date();
+        targetUser.identityRejectionReason = "";
+        await targetUser.save();
+      }
+
+      await logActivity(
+        session!,
+        {
+          action: "user.verify",
+          summary: `Approved NID identity verification for user #${request.userId}`,
+          targetId: String(request.userId),
+        },
+        req
+      );
+
+      return NextResponse.json(
+        { success: true, message: "Identity verified and bidder privileges granted." },
+        { status: 200 }
+      );
+    } else if (action === "reject") {
+      request.status = "rejected";
+      request.rejectionReason = rejectionReason || "Document details could not be verified.";
+      request.adminNotes = adminNotes || request.adminNotes || "";
+      if (staffId) request.reviewedBy = staffId as any;
+      request.reviewedAt = new Date();
+      await request.save();
+
+      await User.findByIdAndUpdate(request.userId, {
+        identityStatus: "rejected",
+        canBid: false,
+        identityRejectionReason: request.rejectionReason,
+      });
+
+      await logActivity(
+        session!,
+        {
+          action: "user.suspend",
+          summary: `Rejected NID verification for user #${request.userId}: ${request.rejectionReason}`,
+          targetId: String(request.userId),
+        },
+        req
+      );
+
+      return NextResponse.json(
+        { success: true, message: "Verification request rejected with feedback provided to user." },
+        { status: 200 }
+      );
+    }
+
+    return NextResponse.json({ error: "Invalid action." }, { status: 400 });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

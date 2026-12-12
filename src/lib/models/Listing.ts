@@ -19,6 +19,34 @@ export interface IListing {
   engineSize: number;
   color: string;
   location: string;
+  /** Sale and transaction format */
+  saleType: "fixed" | "auction" | "both";
+  /** Masked vehicle registration, e.g. 'Dhaka Metro GA-**-****' */
+  registrationNumber?: string;
+  registrationNumberMasked?: string;
+  chassisNumber?: string;
+  engineNumber?: string;
+  ownershipType?: "first_owner" | "second_owner" | "third_owner_plus" | "dealer" | "authorized_agent";
+  ownerAuthorityVerified?: boolean;
+  ownerAuthorityVerifiedAt?: Date;
+  ownerAuthorityNote?: string;
+  taxTokenExpiry?: Date;
+  fitnessExpiry?: Date;
+  /** Professional physical inspection report */
+  inspection?: {
+    inspected: boolean;
+    inspectedAt?: Date;
+    inspectorName?: string;
+    overallScore?: number;
+    engineRating?: number;
+    bodyChassisRating?: number;
+    electricalInteriorRating?: number;
+    accidentIndicators?: boolean;
+    odometerTampered?: boolean;
+    summary?: string;
+    reportUrl?: string;
+  };
+  auctionId?: mongoose.Types.ObjectId;
   /** Per-car contact numbers set by staff; when present they replace the seller account's numbers. */
   contactPhone?: string;
   contactWhatsApp?: string;
@@ -67,6 +95,35 @@ const ListingSchema: Schema<IListing> = new Schema(
     engineSize: { type: Number, required: true },
     color: { type: String, required: true },
     location: { type: String, required: true },
+    saleType: { type: String, enum: ["fixed", "auction", "both"], default: "fixed" },
+    registrationNumber: { type: String, trim: true },
+    registrationNumberMasked: { type: String, trim: true },
+    chassisNumber: { type: String, trim: true, select: false },
+    engineNumber: { type: String, trim: true, select: false },
+    ownershipType: {
+      type: String,
+      enum: ["first_owner", "second_owner", "third_owner_plus", "dealer", "authorized_agent"],
+      default: "first_owner",
+    },
+    ownerAuthorityVerified: { type: Boolean, default: false },
+    ownerAuthorityVerifiedAt: { type: Date },
+    ownerAuthorityNote: { type: String },
+    taxTokenExpiry: { type: Date },
+    fitnessExpiry: { type: Date },
+    inspection: {
+      inspected: { type: Boolean, default: false },
+      inspectedAt: { type: Date },
+      inspectorName: { type: String },
+      overallScore: { type: Number },
+      engineRating: { type: Number },
+      bodyChassisRating: { type: Number },
+      electricalInteriorRating: { type: Number },
+      accidentIndicators: { type: Boolean, default: false },
+      odometerTampered: { type: Boolean, default: false },
+      summary: { type: String },
+      reportUrl: { type: String },
+    },
+    auctionId: { type: Schema.Types.ObjectId, ref: "Auction" },
     contactPhone: { type: String, trim: true },
     contactWhatsApp: { type: String, trim: true },
     sellerId: { type: Schema.Types.ObjectId, ref: "User", required: true },

@@ -1,0 +1,73 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { connectToDatabase } from "@/lib/db";
+import { Listing } from "@/lib/models/Listing";
+import { Bid } from "@/lib/models/Bid";
+import { User } from "@/lib/models/User";
+
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Sign in to view received offers." }, { status: 401 });
+    }
+
+    const userId = (session.user as { id?: string }).id;
+    if (!userId) {
+      return NextResponse.json({ error: "Invalid user session." }, { status: 401 });
+    }
+
+    await connectToDatabase();
+
+    // Find all listings belonging to this seller
+    const myListings = await Listing.find({ sellerId: userId })
+      .select("_id title slug price images status")
+      .lean();
+
+    if (!myListings.length) {
+      return NextResponse.json({ offers: [] }, { status: 200 });
+    }
+
+    const listingMap = new Map(myListings.map((l) => [String(l._id), l]));
+    const listingIds = myListings.map((l) => l._id);
+
+    // Retrieve all bids on these listings, selecting contactPhone and contactWhatsApp
+    const rawBids = await Bid.find({ listingId: { $in: listingIds } })
+      .select("+contactPhone +contactWhatsApp")
+      .populate("bidderId", "name phone whatsappNumber bidderNumber")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    const offers = rawBids.map((b: any) => {
+      const listing = listingMap.get(String(b.listingId));
+      const bidder = b.bidderId;
+
+      return {
+        _id: String(b._id),
+        amount: b.amount,
+        bidderMasked: b.bidderMasked || (bidder?.bidderNumber ? `Bidder #${bidder.bidderNumber}` : "Bidder #---"),
+        status: b.status,
+        contactConsent: !!b.contactConsent,
+        contactPhone: b.contactConsent ? (b.contactPhone || bidder?.phone || "") : undefined,
+        contactWhatsApp: b.contactConsent ? (b.contactWhatsApp || bidder?.whatsappNumber || "") : undefined,
+        preferredContactTime: b.preferredContactTime || "",
+        messageToSeller: b.messageToSeller || "",
+        createdAt: b.createdAt,
+        listing: listing
+          ? {
+              _id: String(listing._id),
+              title: listing.title,
+              slug: listing.slug,
+              price: listing.price,
+              images: listing.images || [],
+            }
+          : null,
+      };
+    });
+
+    return NextResponse.json({ offers }, { status: 200 });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

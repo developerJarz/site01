@@ -1,0 +1,55 @@
+import mongoose, { Schema, Document, Model } from "mongoose";
+import "./User";
+
+export interface IVerificationRequest extends Document {
+  userId: mongoose.Types.ObjectId;
+  type: "identity" | "dealer" | "seller_authority";
+  nidNumber?: string;
+  fullName?: string;
+  dateOfBirth?: Date;
+  frontUrl?: string;
+  backUrl?: string;
+  selfieUrl?: string;
+  documents?: string[];
+  status: "pending" | "approved" | "rejected";
+  adminNotes?: string;
+  rejectionReason?: string;
+  reviewedBy?: mongoose.Types.ObjectId;
+  reviewedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const VerificationRequestSchema: Schema<IVerificationRequest> = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    type: {
+      type: String,
+      enum: ["identity", "dealer", "seller_authority"],
+      default: "identity",
+      required: true,
+    },
+    nidNumber: { type: String, trim: true },
+    fullName: { type: String, trim: true },
+    dateOfBirth: { type: Date },
+    frontUrl: { type: String },
+    backUrl: { type: String },
+    selfieUrl: { type: String },
+    documents: [{ type: String }],
+    status: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: "pending",
+      index: true,
+    },
+    adminNotes: { type: String, default: "" },
+    rejectionReason: { type: String, default: "" },
+    reviewedBy: { type: Schema.Types.ObjectId, ref: "User" },
+    reviewedAt: { type: Date },
+  },
+  { timestamps: true }
+);
+
+export const VerificationRequest: Model<IVerificationRequest> =
+  mongoose.models.VerificationRequest ||
+  mongoose.model<IVerificationRequest>("VerificationRequest", VerificationRequestSchema);

@@ -21,6 +21,7 @@ export const ACTIVITY_AREAS: Record<string, string> = {
   settings: "Settings & website",
   inbox: "Inbox",
   newsletter: "Newsletter",
+  auction: "Auctions",
 };
 
 function clientIp(req?: Request) {

@@ -1,0 +1,174 @@
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { connectToDatabase } from "@/lib/db";
+import { Auction } from "@/lib/models/Auction";
+import { Bid } from "@/lib/models/Bid";
+import { User } from "@/lib/models/User";
+import { formatTaka } from "@/lib/utils";
+
+export async function POST(
+  req: Request,
+  props: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await props.params;
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json(
+        { error: "Please sign in to place a verified bid." },
+        { status: 401 }
+      );
+    }
+
+    const userId = (session.user as { id?: string }).id;
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Missing bid information." }, { status: 400 });
+    }
+
+    const { amount, contactConsent, phone, whatsapp, preferredContactTime, messageToSeller } = body as {
+      amount?: number;
+      contactConsent?: boolean;
+      phone?: string;
+      whatsapp?: string;
+      preferredContactTime?: string;
+      messageToSeller?: string;
+    };
+
+    const bidAmount = Number(amount);
+    if (!bidAmount || isNaN(bidAmount) || bidAmount <= 0) {
+      return NextResponse.json({ error: "Please enter a valid bid amount." }, { status: 400 });
+    }
+
+    await connectToDatabase();
+
+    // 1. Identity & Eligibility Check
+    const bidder = await User.findById(userId);
+    if (!bidder) {
+      return NextResponse.json({ error: "Bidder account not found." }, { status: 404 });
+    }
+
+    // Require approved identity or canBid permission (or isVerified admin/dealer)
+    if (!bidder.canBid && bidder.identityStatus !== "approved" && bidder.role !== "admin") {
+      return NextResponse.json(
+        {
+          error: "To prevent unverified offers, you must verify your National ID (NID) before placing a bid.",
+          requiresKyc: true,
+        },
+        { status: 403 }
+      );
+    }
+
+    // 2. Fetch Auction
+    const auction = await Auction.findById(id);
+    if (!auction) {
+      return NextResponse.json({ error: "Auction not found." }, { status: 404 });
+    }
+
+    // 3. Self-bidding prevention
+    if (String(auction.sellerId) === String(userId)) {
+      return NextResponse.json(
+        { error: "Sellers cannot place bids on their own vehicles." },
+        { status: 400 }
+      );
+    }
+
+    // 4. Server-Authoritative Clock & Auction Status Check
+    const serverNow = new Date();
+    if (auction.status !== "live" || serverNow < auction.startsAt || serverNow > auction.endsAt) {
+      return NextResponse.json(
+        { error: "This auction has ended or is not currently accepting bids." },
+        { status: 400 }
+      );
+    }
+
+    // 5. Minimum Increment Check
+    const minRequired =
+      auction.totalBids === 0
+        ? auction.startingPrice
+        : auction.currentHighestBid + (auction.minIncrement || 10000);
+
+    if (bidAmount < minRequired) {
+      return NextResponse.json(
+        {
+          error: `Your bid must be at least ${formatTaka(minRequired)} (minimum increment is ${formatTaka(auction.minIncrement || 10000)}).`,
+        },
+        { status: 400 }
+      );
+    }
+
+    // 6. Anti-Sniping Rule: If bid arrives in final 2 minutes, auto-extend by 2 minutes
+    const twoMinutesMs = 2 * 60 * 1000;
+    const remainingMs = auction.endsAt.getTime() - serverNow.getTime();
+    let extended = false;
+    if (remainingMs > 0 && remainingMs <= twoMinutesMs) {
+      auction.endsAt = new Date(auction.endsAt.getTime() + twoMinutesMs);
+      auction.antiSnipingTriggered = true;
+      extended = true;
+    }
+
+    // 7. Mark previous bids as outbid
+    await Bid.updateMany(
+      { auctionId: auction._id, status: "valid" },
+      { $set: { status: "outbid" } }
+    );
+
+    // 8. Assign or fetch masked bidder tag (e.g. Bidder #104)
+    if (!bidder.bidderNumber) {
+      const maxBidder = await User.findOne({ bidderNumber: { $exists: true } })
+        .sort({ bidderNumber: -1 })
+        .select("bidderNumber")
+        .lean();
+      bidder.bidderNumber = ((maxBidder as any)?.bidderNumber || 100) + 1;
+      await bidder.save();
+    }
+    const bidderMasked = `Bidder #${bidder.bidderNumber}`;
+
+    // 9. Create immutable bid record
+    const newBid = await Bid.create({
+      auctionId: auction._id,
+      listingId: auction.listingId,
+      bidderId: bidder._id,
+      bidderMasked,
+      amount: bidAmount,
+      status: "valid",
+      contactConsent: !!contactConsent,
+      contactPhone: phone || bidder.phone || "",
+      contactWhatsApp: whatsapp || bidder.whatsappNumber || bidder.phone || "",
+      preferredContactTime: preferredContactTime || "",
+      messageToSeller: messageToSeller || "",
+    });
+
+    // 10. Update Auction state
+    auction.currentHighestBid = bidAmount;
+    auction.highestBidderId = bidder._id as any;
+    auction.totalBids += 1;
+    await auction.save();
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Your bid has been placed successfully!",
+        bid: {
+          _id: newBid._id,
+          amount: newBid.amount,
+          bidderMasked: newBid.bidderMasked,
+          createdAt: newBid.createdAt,
+          status: newBid.status,
+        },
+        auction: {
+          currentHighestBid: auction.currentHighestBid,
+          totalBids: auction.totalBids,
+          endsAt: auction.endsAt,
+          antiSnipingTriggered: auction.antiSnipingTriggered,
+          extended,
+        },
+      },
+      { status: 201 }
+    );
+  } catch (err: any) {
+    console.error("Bid placement error:", err);
+    return NextResponse.json({ error: err.message || "Failed to process bid." }, { status: 500 });
+  }
+}

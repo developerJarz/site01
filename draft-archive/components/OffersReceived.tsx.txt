@@ -1,0 +1,203 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { TrendingUp, Phone, MessageCircle, CheckCircle2, Clock, Check, X, ShieldCheck } from "lucide-react";
+import { formatTaka, timeAgo } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+
+interface OfferItem {
+  _id: string;
+  amount: number;
+  bidderMasked: string;
+  createdAt: string;
+  status: string;
+  contactConsent: boolean;
+  contactPhone?: string;
+  contactWhatsApp?: string;
+  preferredContactTime?: string;
+  messageToSeller?: string;
+  listing: {
+    _id: string;
+    title: string;
+    slug: string;
+    price: number;
+    images: string[];
+  };
+}
+
+export function OffersReceived() {
+  const [offers, setOffers] = useState<OfferItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [actionBusy, setActionBusy] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+
+  const loadOffers = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("/api/user/offers-received");
+      if (res.ok) {
+        const d = await res.json();
+        setOffers(d.offers || []);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadOffers();
+  }, []);
+
+  const handleAction = async (bidId: string, action: "accept" | "reject") => {
+    setActionBusy(bidId);
+    setNotice("");
+    try {
+      const res = await fetch("/api/deals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bidId, action }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Action failed.");
+
+      setNotice(action === "accept" ? "Offer accepted! Deal Room initiated." : "Offer rejected.");
+      void loadOffers();
+    } catch (e: any) {
+      alert(e.message || "Failed to update offer.");
+    } finally {
+      setActionBusy(null);
+    }
+  };
+
+  if (loading) {
+    return <div className="space-y-3 p-4">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="skeleton h-20 rounded-2xl" />)}</div>;
+  }
+
+  if (offers.length === 0) {
+    return (
+      <div className="rounded-3xl border border-dashed border-hairline bg-mist/50 p-8 text-center">
+        <TrendingUp size={32} className="mx-auto text-slate-text/40 mb-2" />
+        <h3 className="text-sm font-extrabold text-night">No offers received yet</h3>
+        <p className="mt-1 text-xs text-slate-text">
+          When verified buyers bid on your car listings, their offers and shared contacts appear here.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-3xl border border-hairline bg-white p-6 md:p-8 shadow-soft">
+      <div className="flex items-center justify-between border-b border-hairline pb-4 mb-4">
+        <div>
+          <h2 className="text-xl font-extrabold text-night flex items-center gap-2">
+            <TrendingUp size={20} className="text-electric" /> Verified Offers Received ({offers.length})
+          </h2>
+          <p className="text-xs text-slate-text mt-0.5">
+            Verified bidders who agreed to share their contact for this transaction
+          </p>
+        </div>
+      </div>
+
+      {notice && (
+        <div className="mb-4 rounded-xl bg-verified-soft p-3 text-xs font-bold text-verified">
+          {notice}
+        </div>
+      )}
+
+      <ul className="divide-y divide-hairline">
+        {offers.map((offer) => (
+          <li key={offer._id} className="py-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-base text-night">{offer.bidderMasked}</span>
+                  <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                    <ShieldCheck size={11} /> NID Verified
+                  </span>
+                  <span className="text-xs text-slate-text">· {timeAgo(offer.createdAt)}</span>
+                </div>
+                <p className="text-xs text-slate-text mt-0.5">
+                  Vehicle:{" "}
+                  <Link href={`/cars/${offer.listing?.slug}`} className="font-bold text-night hover:text-electric underline">
+                    {offer.listing?.title}
+                  </Link>
+                </p>
+              </div>
+
+              <div className="text-right">
+                <span className="text-2xl font-black text-electric tabular">{formatTaka(offer.amount)}</span>
+                <p className="text-[11px] text-slate-text">Asking: {formatTaka(offer.listing?.price)}</p>
+              </div>
+            </div>
+
+            {/* Revealed Contacts with Consent */}
+            {offer.contactConsent && (offer.contactPhone || offer.contactWhatsApp) && (
+              <div className="rounded-2xl border border-hairline bg-mist/60 p-3 text-xs flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-4">
+                  {offer.contactPhone && (
+                    <a
+                      href={`tel:${offer.contactPhone}`}
+                      className="inline-flex items-center gap-1.5 font-bold text-night hover:text-electric"
+                    >
+                      <Phone size={14} className="text-electric" /> {offer.contactPhone}
+                    </a>
+                  )}
+                  {offer.contactWhatsApp && (
+                    <a
+                      href={`https://wa.me/${offer.contactWhatsApp.replace(/[^0-9]/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-800"
+                    >
+                      <MessageCircle size={14} /> WhatsApp
+                    </a>
+                  )}
+                  {offer.preferredContactTime && (
+                    <span className="text-slate-text">Preferred: {offer.preferredContactTime}</span>
+                  )}
+                </div>
+
+                {offer.status === "valid" && (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      onClick={() => handleAction(offer._id, "accept")}
+                      disabled={actionBusy === offer._id}
+                      className="font-bold h-8 text-xs bg-emerald-600 hover:bg-emerald-700"
+                    >
+                      <Check size={13} className="mr-1" /> Accept Offer
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleAction(offer._id, "reject")}
+                      disabled={actionBusy === offer._id}
+                      className="h-8 text-xs text-slate-text hover:text-destructive"
+                    >
+                      <X size={13} className="mr-1" /> Decline
+                    </Button>
+                  </div>
+                )}
+
+                {offer.status === "accepted" && (
+                  <span className="font-bold text-xs text-emerald-700 bg-emerald-100 rounded-lg px-2.5 py-1">
+                    Accepted · Safe Deal Room Opened
+                  </span>
+                )}
+              </div>
+            )}
+
+            {offer.messageToSeller && (
+              <p className="text-xs text-slate-text italic bg-white border border-hairline rounded-xl p-2.5">
+                &ldquo;{offer.messageToSeller}&rdquo;
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

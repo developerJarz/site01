@@ -181,6 +181,7 @@ export const DEFAULT_APPEARANCE: AppearanceSettings = {
   header: {
     navLinks: [
       { label: "Buy Cars", href: "/cars" },
+      { label: "Live Auctions", href: "/auctions" },
       { label: "Sell Your Car", href: "/sell" },
       { label: "Compare", href: "#compare" },
       { label: "Dealers", href: "/dealers" },

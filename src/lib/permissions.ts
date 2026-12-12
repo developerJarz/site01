@@ -8,6 +8,10 @@ export const PERMISSIONS = [
   { key: "reports.view", label: "See reports and analytics", group: "Overview" },
   { key: "listings.manage", label: "Approve, edit and remove listings", group: "Marketplace" },
   { key: "papers.verify", label: "Check car papers and give the Paper Verified badge", group: "Marketplace" },
+  { key: "auctions.manage", label: "Monitor and control live auctions and bids", group: "Marketplace" },
+  { key: "kyc.manage", label: "Review buyer identity verifications and decide them", group: "Trust & Safety" },
+  { key: "kyc.documents", label: "Open buyer NID / driving licence images and full numbers", group: "Trust & Safety" },
+  { key: "fraud.manage", label: "Review fraud alerts and reported listings", group: "Trust & Safety" },
   { key: "users.view", label: "See accounts and their details", group: "People" },
   { key: "users.manage", label: "Edit, verify and suspend accounts", group: "People" },
   { key: "users.delete", label: "Delete accounts", group: "People" },
@@ -42,7 +46,7 @@ export const BUILT_IN_STAFF_ROLES: StaffRoleDefinition[] = [
   { key: "admin", name: "Admin", description: "Full access to everything, including roles and settings.", permissions: [...PERMISSION_KEYS], builtIn: true },
   {
     key: "moderator", name: "Moderator", description: "Reviews listings and car papers, looks after accounts.", builtIn: true,
-    permissions: ["dashboard.view", "listings.manage", "papers.verify", "users.view", "users.manage", "inbox.manage"],
+    permissions: ["dashboard.view", "listings.manage", "papers.verify", "auctions.manage", "kyc.manage", "kyc.documents", "fraud.manage", "users.view", "users.manage", "inbox.manage"],
   },
   {
     key: "editor", name: "Content editor", description: "Writes blog posts, edits SEO and the website content.", builtIn: true,
@@ -69,6 +73,9 @@ export function cleanPermissions(list: unknown): Permission[] {
 /** Which admin page needs which permission (any one of them); the shell hides links and blocks pages the role can't use. */
 export const ADMIN_PAGE_PERMISSION: { prefix: string; anyOf: Permission[] }[] = [
   { prefix: "/admin/listings", anyOf: ["listings.manage", "papers.verify"] },
+  { prefix: "/admin/verifications", anyOf: ["kyc.manage"] },
+  { prefix: "/admin/auctions", anyOf: ["auctions.manage"] },
+  { prefix: "/admin/fraud", anyOf: ["fraud.manage", "listings.manage"] },
   { prefix: "/admin/users", anyOf: ["users.view"] },
   { prefix: "/admin/roles", anyOf: ["roles.manage"] },
   { prefix: "/admin/inbox", anyOf: ["inbox.manage"] },

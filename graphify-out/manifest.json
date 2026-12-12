@@ -228,10 +228,10 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1792087099.314296,
-    "seen": 1792226049.6455,
-    "ast_hash": "e992297661c0c63d1f449467251dc198",
-    "semantic_hash": "e992297661c0c63d1f449467251dc198"
+    "mtime": 1795597236.4730494,
+    "seen": 1795597635.0201688,
+    "ast_hash": "66d70acd1f83928646a19b475787c72a",
+    "semantic_hash": ""
   },
   "postcss.config.mjs": {
     "mtime": 1781724903.8542347,
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "src/app/api/admin/stats/route.ts": {
-    "mtime": 1792228186.7086215,
-    "seen": 1792231484.7856467,
-    "ast_hash": "2b0e911001856e32048a5bbfb21f6f65",
+    "mtime": 1795595480.3408785,
+    "seen": 1795597635.0204787,
+    "ast_hash": "790700fd2265fd583793ebb651f1d871",
     "semantic_hash": ""
   },
   "src/app/api/admin/system/route.ts": {
@@ -594,9 +594,9 @@
     "semantic_hash": "42f3f623a5f9d78d152275056e12dd15"
   },
   "src/app/cars/[slug]/page.tsx": {
-    "mtime": 1794983620.8849914,
-    "seen": 1794983781.4873483,
-    "ast_hash": "9ce85fe4c0a21f905b669e92aa90336b",
+    "mtime": 1795597134.66343,
+    "seen": 1795597635.0209095,
+    "ast_hash": "9ce580a4facf54e85a3ce3b175bfce0b",
     "semantic_hash": ""
   },
   "src/app/cars/layout.tsx": {
@@ -642,9 +642,9 @@
     "semantic_hash": "bcb1124e0007a321ddd7a6d1f348f8bb"
   },
   "src/app/dashboard/page.tsx": {
-    "mtime": 1792229214.2977214,
-    "seen": 1792231484.7859428,
-    "ast_hash": "0ec36580b731b0d05e27a43b32577cff",
+    "mtime": 1795596359.4514444,
+    "seen": 1795597635.0209827,
+    "ast_hash": "a0acc992381731243816e89091d1c0f4",
     "semantic_hash": ""
   },
   "src/app/dealers/page.tsx": {
@@ -762,9 +762,9 @@
     "semantic_hash": "ce19dc18c1d6ee1f205efcd2eb04ad6a"
   },
   "src/app/sell/page.tsx": {
-    "mtime": 1794983634.6395292,
-    "seen": 1794983781.487495,
-    "ast_hash": "1dd2c4cc81ab5dcb9a871b0860c47a06",
+    "mtime": 1795596807.9884675,
+    "seen": 1795597635.0211484,
+    "ast_hash": "fe7dc943b2e5c9329704133999820fe6",
     "semantic_hash": ""
   },
   "src/app/sitemap.ts": {
@@ -834,9 +834,9 @@
     "semantic_hash": "8b8ee1ed515d91c539516346a25f0061"
   },
   "src/components/admin/AdminShell.tsx": {
-    "mtime": 1794984512.3476915,
-    "seen": 1794984762.5124576,
-    "ast_hash": "23c018b9e88beca2a291d67d1ff1c56a",
+    "mtime": 1795595480.3418708,
+    "seen": 1795597635.0212607,
+    "ast_hash": "7672b20c45f53c4c1ca0439e5ceedc90",
     "semantic_hash": ""
   },
   "src/components/admin/Charts.tsx": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "src/components/layout/MarketplacePanels.tsx": {
-    "mtime": 1794983620.8830187,
-    "seen": 1794983781.4877596,
-    "ast_hash": "115f117b15de4f4c5fc30db571a8163f",
+    "mtime": 1795596751.1470919,
+    "seen": 1795597635.0215974,
+    "ast_hash": "6752bc4a268b3ccf1d547ee0586616ba",
     "semantic_hash": ""
   },
   "src/components/layout/NavSearch.tsx": {
@@ -1038,9 +1038,9 @@
     "semantic_hash": "7b19a34560366eaff5662b42c1e384cf"
   },
   "src/components/layout/Navbar.tsx": {
-    "mtime": 1792229214.2930636,
-    "seen": 1792231484.7864087,
-    "ast_hash": "8e230e6bb1cf4707ee42efd3bd85bc15",
+    "mtime": 1795596751.1490824,
+    "seen": 1795597635.0216117,
+    "ast_hash": "13aee5c7384714346f4b99f328c4885a",
     "semantic_hash": ""
   },
   "src/components/layout/RouteProgress.tsx": {
@@ -1248,16 +1248,16 @@
     "semantic_hash": "b0297addaeec87475d620cd543fab491"
   },
   "src/lib/db.ts": {
-    "mtime": 1786899126.2469072,
-    "seen": 1792226049.6456916,
-    "ast_hash": "1bd8568adecd24275745e2d94fd4003c",
-    "semantic_hash": "1bd8568adecd24275745e2d94fd4003c"
+    "mtime": 1795595464.2717676,
+    "seen": 1795597635.0219605,
+    "ast_hash": "226d4fced0860de19e95a75b1ab9ef30",
+    "semantic_hash": ""
   },
   "src/lib/email.ts": {
-    "mtime": 1792061994.7719777,
-    "seen": 1792226049.6456926,
-    "ast_hash": "91911cda4845bbf8227ead57ad3b5979",
-    "semantic_hash": "91911cda4845bbf8227ead57ad3b5979"
+    "mtime": 1795595139.2836761,
+    "seen": 1795597635.0219667,
+    "ast_hash": "cb04f0208582791836093f6365bab400",
+    "semantic_hash": ""
   },
   "src/lib/favorite-request.ts": {
     "mtime": 1791998836.957906,
@@ -1326,9 +1326,9 @@
     "semantic_hash": "532e8428dbd38cbc04a63b464f519380"
   },
   "src/lib/models/Listing.ts": {
-    "mtime": 1794983406.8614209,
-    "seen": 1794983781.4880226,
-    "ast_hash": "1758b83ded32e1e7df53222ce20f75fe",
+    "mtime": 1795084839.254601,
+    "seen": 1795597635.0221581,
+    "ast_hash": "c16ef56dc8a5c90a0bfa5ea0152ecb1c",
     "semantic_hash": ""
   },
   "src/lib/models/Message.ts": {
@@ -1380,8 +1380,8 @@
     "semantic_hash": "fad7f71c9a101c77f642167661b0d1af"
   },
   "src/lib/models/User.ts": {
-    "mtime": 1792228244.151983,
-    "seen": 1792231484.786795,
+    "mtime": 1795595123.6185448,
+    "seen": 1795597635.0222495,
     "ast_hash": "652ce961c09b9c973f19aad74a86ee8d",
     "semantic_hash": ""
   },
@@ -1626,10 +1626,10 @@
     "semantic_hash": "b0517ee048d45b5cd5463430230eb52f"
   },
   "README.md": {
-    "mtime": 1792068454.1058223,
-    "seen": 1792226049.6457596,
-    "ast_hash": "ecf43135c6ce6625d2f9f1d469d8507f",
-    "semantic_hash": "ecf43135c6ce6625d2f9f1d469d8507f"
+    "mtime": 1795597247.5036185,
+    "seen": 1795597635.0234232,
+    "ast_hash": "23dfe8c385086805809e57c260c3f5b5",
+    "semantic_hash": ""
   },
   "public/brands/audi.svg": {
     "mtime": 1786572743.9777784,
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "src/lib/permissions.ts": {
-    "mtime": 1794984497.1619115,
-    "seen": 1794984762.5132759,
-    "ast_hash": "3cdb1c46d671c3083c13c0547ba28bbc",
+    "mtime": 1795595464.27034,
+    "seen": 1795597635.0222845,
+    "ast_hash": "6b093e3d5f3ee0637be75e2f2c1e8b3c",
     "semantic_hash": ""
   },
   "src/lib/seo-score.ts": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "src/lib/site-config.ts": {
-    "mtime": 1792315999.8509214,
-    "seen": 1792316717.6377766,
-    "ast_hash": "88047f41ddfbc5473b10c50a403442fa",
+    "mtime": 1795085584.6503646,
+    "seen": 1795597635.0223541,
+    "ast_hash": "6150e7469a21073363b1b36111ea2fd7",
     "semantic_hash": ""
   },
   "src/lib/site-settings.ts": {
@@ -2508,15 +2508,507 @@
     "semantic_hash": ""
   },
   "src/lib/activity.ts": {
-    "mtime": 1794984568.6476688,
-    "seen": 1794984762.512932,
-    "ast_hash": "cf4c092b4a8b34adcef0b71d7c8bc532",
+    "mtime": 1795595762.9761057,
+    "seen": 1795597635.0217984,
+    "ast_hash": "cb645ddefb7e43cd843c806dac628f5e",
     "semantic_hash": ""
   },
   "src/lib/models/ActivityLog.ts": {
     "mtime": 1794984365.0632114,
     "seen": 1794984762.513133,
     "ast_hash": "f3d146d37f6468b292d68f6bee6e8f87",
+    "semantic_hash": ""
+  },
+  "netlify/functions/auction-sweep.mts": {
+    "mtime": 1795595650.4006069,
+    "seen": 1795597635.020151,
+    "ast_hash": "b4f93347836606d5ac79e7d452e1abe4",
+    "semantic_hash": ""
+  },
+  "scripts/migrate-bidding.mjs": {
+    "mtime": 1795597235.7549205,
+    "seen": 1795597635.0201912,
+    "ast_hash": "0664d0c5180a4967aa91efaa16d572e1",
+    "semantic_hash": ""
+  },
+  "src/app/account/layout.tsx": {
+    "mtime": 1795596116.0349572,
+    "seen": 1795597635.0202215,
+    "ast_hash": "fbaad8e8db9d95d4a03854009441ad64",
+    "semantic_hash": ""
+  },
+  "src/app/account/verification/page.tsx": {
+    "mtime": 1795596116.1546278,
+    "seen": 1795597635.0202284,
+    "ast_hash": "882865fc4864efd8bcfc4c6987cf16dc",
+    "semantic_hash": ""
+  },
+  "src/app/admin/auctions/page.tsx": {
+    "mtime": 1795596561.3846183,
+    "seen": 1795597635.0202518,
+    "ast_hash": "2213ecf1d6049c68c78a1a3341d4e7e0",
+    "semantic_hash": ""
+  },
+  "src/app/admin/fraud/page.tsx": {
+    "mtime": 1795085853.7100677,
+    "seen": 1795597635.0202663,
+    "ast_hash": "f8295058b6f7edeedd3b5836aba8ef1f",
+    "semantic_hash": ""
+  },
+  "src/app/admin/verifications/page.tsx": {
+    "mtime": 1795596505.7442508,
+    "seen": 1795597635.0203621,
+    "ast_hash": "bfbdd30adaca842ea36a476c6010d812",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/auctions/[id]/route.ts": {
+    "mtime": 1795595733.1781485,
+    "seen": 1795597635.0203774,
+    "ast_hash": "cb8fdb99908a568f5e850779e6a1ceed",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/auctions/route.ts": {
+    "mtime": 1795595732.8796573,
+    "seen": 1795597635.020384,
+    "ast_hash": "92478d8aa59c9d2a5747027c48713a69",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/fraud/route.ts": {
+    "mtime": 1795086143.9525013,
+    "seen": 1795597635.0204067,
+    "ast_hash": "1a39426fa0b0bf64b28bfde4e75f01ca",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/verifications/[id]/route.ts": {
+    "mtime": 1795595829.0542736,
+    "seen": 1795597635.020509,
+    "ast_hash": "c3624c114a72ee88e96c08a8ea8d9b01",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/verifications/documents/[docId]/route.ts": {
+    "mtime": 1795595693.1789947,
+    "seen": 1795597635.0205157,
+    "ast_hash": "104d8c2a0b893de0351e525fb6016aae",
+    "semantic_hash": ""
+  },
+  "src/app/api/admin/verifications/route.ts": {
+    "mtime": 1795595829.0552526,
+    "seen": 1795597635.0205214,
+    "ast_hash": "32564ecd72bb395935f52385d4b47295",
+    "semantic_hash": ""
+  },
+  "src/app/api/auctions/[id]/bids/route.ts": {
+    "mtime": 1795595566.065379,
+    "seen": 1795597635.0205526,
+    "ast_hash": "434000f72bd767e37460e9cdb89bb52a",
+    "semantic_hash": ""
+  },
+  "src/app/api/auctions/[id]/offers/route.ts": {
+    "mtime": 1795595566.970956,
+    "seen": 1795597635.020559,
+    "ast_hash": "a7468dbab1cf8e41583f972a6ade990a",
+    "semantic_hash": ""
+  },
+  "src/app/api/auctions/[id]/route.ts": {
+    "mtime": 1795595565.8532298,
+    "seen": 1795597635.020565,
+    "ast_hash": "a56d2b0076fed6cdbf90352985e28b22",
+    "semantic_hash": ""
+  },
+  "src/app/api/auctions/route.ts": {
+    "mtime": 1795597134.6624336,
+    "seen": 1795597635.0205715,
+    "ast_hash": "e847a9270c1c1294543f49ec4863d677",
+    "semantic_hash": ""
+  },
+  "src/app/api/cron/auctions/route.ts": {
+    "mtime": 1795595643.7829983,
+    "seen": 1795597635.020651,
+    "ast_hash": "4b205990bba4bf44070228abec52ce08",
+    "semantic_hash": ""
+  },
+  "src/app/api/deals/[id]/route.ts": {
+    "mtime": 1795595762.9731133,
+    "seen": 1795597635.020666,
+    "ast_hash": "1827258ed2f8e74e2d68fdc7605e36f2",
+    "semantic_hash": ""
+  },
+  "src/app/api/deals/route.ts": {
+    "mtime": 1795595762.975109,
+    "seen": 1795597635.020672,
+    "ast_hash": "da85f7afcce0bfa19673aa19e6e5732a",
+    "semantic_hash": ""
+  },
+  "src/app/api/notifications/route.ts": {
+    "mtime": 1795595643.4199672,
+    "seen": 1795597635.020744,
+    "ast_hash": "239fbfb888d0d6d2fd45cfc414601d9d",
+    "semantic_hash": ""
+  },
+  "src/app/api/offers/[id]/respond/route.ts": {
+    "mtime": 1795595567.5289826,
+    "seen": 1795597635.0207503,
+    "ast_hash": "c3ac7105c3ad892b2395372f0361c81e",
+    "semantic_hash": ""
+  },
+  "src/app/api/reports/route.ts": {
+    "mtime": 1795086368.3945162,
+    "seen": 1795597635.0207565,
+    "ast_hash": "91c1d11a265d8b98d09deb3d95376f08",
+    "semantic_hash": ""
+  },
+  "src/app/api/seller/auctions/[id]/result/route.ts": {
+    "mtime": 1795595609.2043133,
+    "seen": 1795597635.0207946,
+    "ast_hash": "dfc949ad3965691609992eb766a7bde8",
+    "semantic_hash": ""
+  },
+  "src/app/api/seller/auctions/route.ts": {
+    "mtime": 1795595610.08396,
+    "seen": 1795597635.020801,
+    "ast_hash": "c8ac3c8a9818ea63716b326020de80ff",
+    "semantic_hash": ""
+  },
+  "src/app/api/seller/listings/[listingId]/bids/route.ts": {
+    "mtime": 1795595608.8373475,
+    "seen": 1795597635.020807,
+    "ast_hash": "584e9d43bc1df47188eea3a05476e952",
+    "semantic_hash": ""
+  },
+  "src/app/api/user/bids/route.ts": {
+    "mtime": 1795597134.66343,
+    "seen": 1795597635.0208368,
+    "ast_hash": "225edf2db471ae4df2be8f568c8cefba",
+    "semantic_hash": ""
+  },
+  "src/app/api/verification/documents/route.ts": {
+    "mtime": 1795595691.3229282,
+    "seen": 1795597635.0208585,
+    "ast_hash": "834d6e015492be17a5bba9252674693b",
+    "semantic_hash": ""
+  },
+  "src/app/api/verification/route.ts": {
+    "mtime": 1795595691.0910206,
+    "seen": 1795597635.0208647,
+    "ast_hash": "05f19b974dde28d73e6ce0c7398d70f4",
+    "semantic_hash": ""
+  },
+  "src/app/auctions/page.tsx": {
+    "mtime": 1795597134.664427,
+    "seen": 1795597635.020871,
+    "ast_hash": "a0a7c527100689d2c2df7f6482de45e5",
+    "semantic_hash": ""
+  },
+  "src/app/dashboard/my-listings/[listingId]/bids/page.tsx": {
+    "mtime": 1795596203.6366484,
+    "seen": 1795597635.020976,
+    "ast_hash": "e0b25ec7441d7dacf9503f3401e4d52c",
+    "semantic_hash": ""
+  },
+  "src/app/deals/[id]/page.tsx": {
+    "mtime": 1795085822.2415454,
+    "seen": 1795597635.0209968,
+    "ast_hash": "0564991f9d6eaa0a56ef9daa441d5209",
+    "semantic_hash": ""
+  },
+  "src/components/auction/AuctionBiddingPanel.tsx": {
+    "mtime": 1795596655.0055215,
+    "seen": 1795597635.0213237,
+    "ast_hash": "b6e05b7188b74edfd0d74bb60808eb8b",
+    "semantic_hash": ""
+  },
+  "src/components/auction/BiddingSetupForm.tsx": {
+    "mtime": 1795596801.8189714,
+    "seen": 1795597635.0213299,
+    "ast_hash": "83153e2d590562473a3ac4e15713e007",
+    "semantic_hash": ""
+  },
+  "src/components/auction/shared.tsx": {
+    "mtime": 1795596692.2088215,
+    "seen": 1795597635.0213358,
+    "ast_hash": "572d60fbecc122f3cbb7da35b0ccd0ea",
+    "semantic_hash": ""
+  },
+  "src/components/car/ReportListingModal.tsx": {
+    "mtime": 1795085150.4665103,
+    "seen": 1795597635.0213745,
+    "ast_hash": "6bcbcae42d5e76c650982850d5395568",
+    "semantic_hash": ""
+  },
+  "src/components/car/VehiclePassport.tsx": {
+    "mtime": 1795085168.587332,
+    "seen": 1795597635.0213888,
+    "ast_hash": "5e712dda874e2f5b1e2ccea3209f61fa",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/BidsManager.tsx": {
+    "mtime": 1795596655.0035336,
+    "seen": 1795597635.0213957,
+    "ast_hash": "286f038fb94f51744389c661b0d89e08",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/SellerAuctionManager.tsx": {
+    "mtime": 1795596655.004525,
+    "seen": 1795597635.0214024,
+    "ast_hash": "f4fa24ca4a64009502b08aa2a74c490d",
+    "semantic_hash": ""
+  },
+  "src/components/dashboard/SellerAuctions.tsx": {
+    "mtime": 1795596203.534155,
+    "seen": 1795597635.0214086,
+    "ast_hash": "17705b4216d27225d1541ed8217a0f19",
+    "semantic_hash": ""
+  },
+  "src/components/layout/NotificationFeed.tsx": {
+    "mtime": 1795596749.7865622,
+    "seen": 1795597635.0216181,
+    "ast_hash": "90825ca788892c995210d6e6c391f7fb",
+    "semantic_hash": ""
+  },
+  "src/components/verification/VerificationCenter.tsx": {
+    "mtime": 1795596116.4059563,
+    "seen": 1795597635.0217693,
+    "ast_hash": "95a4ae961c1c8fd223a0713ddf0904f7",
+    "semantic_hash": ""
+  },
+  "src/components/verification/VerificationDrawer.tsx": {
+    "mtime": 1795086427.1947346,
+    "seen": 1795597635.0217757,
+    "ast_hash": "63ed8720a9c63c88497dfc561cbf122a",
+    "semantic_hash": ""
+  },
+  "src/lib/api-error.ts": {
+    "mtime": 1795597078.6988163,
+    "seen": 1795597635.0218213,
+    "ast_hash": "db6a7ced324dd8964d01442285cdcc9a",
+    "semantic_hash": ""
+  },
+  "src/lib/auction/fraud.ts": {
+    "mtime": 1795595732.7789495,
+    "seen": 1795597635.021828,
+    "ast_hash": "f4753553a022ab1c9a83613fc412d5da",
+    "semantic_hash": ""
+  },
+  "src/lib/auction/rules.ts": {
+    "mtime": 1795594937.6358733,
+    "seen": 1795597635.021834,
+    "ast_hash": "cae1ff744b5fa7d6397181b4c82837bd",
+    "semantic_hash": ""
+  },
+  "src/lib/auction/service.ts": {
+    "mtime": 1795597134.6614676,
+    "seen": 1795597635.0218399,
+    "ast_hash": "b1c55e3566c313e70451edbeac29692b",
+    "semantic_hash": ""
+  },
+  "src/lib/auction/views.ts": {
+    "mtime": 1795595829.0572476,
+    "seen": 1795597635.021846,
+    "ast_hash": "d19575b8b3f54efa93a554bf574cfcec",
+    "semantic_hash": ""
+  },
+  "src/lib/audit.ts": {
+    "mtime": 1795597079.799865,
+    "seen": 1795597635.0218525,
+    "ast_hash": "d14bf90e9bf529c9bc4522afa75d8dd6",
+    "semantic_hash": ""
+  },
+  "src/lib/http.ts": {
+    "mtime": 1795597079.7968721,
+    "seen": 1795597635.021998,
+    "ast_hash": "649dbd09e22aa6fb152f5d4492e73bff",
+    "semantic_hash": ""
+  },
+  "src/lib/identity/crypto.ts": {
+    "mtime": 1795594951.5426955,
+    "seen": 1795597635.022004,
+    "ast_hash": "aebdae4e677e0f9eaa01129b956878c6",
+    "semantic_hash": ""
+  },
+  "src/lib/identity/rules.ts": {
+    "mtime": 1795594984.168258,
+    "seen": 1795597635.02201,
+    "ast_hash": "59538ffc19ad3b05efe9c7eeaa0d78e1",
+    "semantic_hash": ""
+  },
+  "src/lib/identity/service.ts": {
+    "mtime": 1795597079.8018596,
+    "seen": 1795597635.022016,
+    "ast_hash": "315f91449235bf7e25941febe305a107",
+    "semantic_hash": ""
+  },
+  "src/lib/identity/storage.ts": {
+    "mtime": 1795597079.8028586,
+    "seen": 1795597635.0220218,
+    "ast_hash": "28890fd76895db704f55e391fef9a36e",
+    "semantic_hash": ""
+  },
+  "src/lib/models/Auction.ts": {
+    "mtime": 1795595005.3589919,
+    "seen": 1795597635.0220768,
+    "ast_hash": "3d1af61f083b117961df4a2be41fb8cc",
+    "semantic_hash": ""
+  },
+  "src/lib/models/AuctionEvent.ts": {
+    "mtime": 1795595090.3701036,
+    "seen": 1795597635.022083,
+    "ast_hash": "d9b2367dba1df2003998fc7b069b8aff",
+    "semantic_hash": ""
+  },
+  "src/lib/models/AuctionOffer.ts": {
+    "mtime": 1795595090.470676,
+    "seen": 1795597635.0220892,
+    "ast_hash": "993f2dc5643c9c32f37085012e1bb54e",
+    "semantic_hash": ""
+  },
+  "src/lib/models/AuditLog.ts": {
+    "mtime": 1795595090.7976668,
+    "seen": 1795597635.0220952,
+    "ast_hash": "5e9a9904ed1cdba8bfe29ab5c36895ef",
+    "semantic_hash": ""
+  },
+  "src/lib/models/Bid.ts": {
+    "mtime": 1795595017.7960305,
+    "seen": 1795597635.022101,
+    "ast_hash": "a84d85af920fd17d269aea6261c3d18c",
+    "semantic_hash": ""
+  },
+  "src/lib/models/BidderVerification.ts": {
+    "mtime": 1795595114.306306,
+    "seen": 1795597635.0221071,
+    "ast_hash": "7c342a81687022f282f08f707feb0f00",
+    "semantic_hash": ""
+  },
+  "src/lib/models/DealRoom.ts": {
+    "mtime": 1795084877.7654357,
+    "seen": 1795597635.0221376,
+    "ast_hash": "935972dcb8a0ff9166bda9414342fa96",
+    "semantic_hash": ""
+  },
+  "src/lib/models/FraudReport.ts": {
+    "mtime": 1795084866.893182,
+    "seen": 1795597635.0221517,
+    "ast_hash": "80e313c281b0b38dc6360d0b8898c151",
+    "semantic_hash": ""
+  },
+  "src/lib/models/Notification.ts": {
+    "mtime": 1795595090.7163258,
+    "seen": 1795597635.0221803,
+    "ast_hash": "468f217a510e6321c9f8ccac8865d538",
+    "semantic_hash": ""
+  },
+  "src/lib/models/RateLimit.ts": {
+    "mtime": 1795595091.1586297,
+    "seen": 1795597635.0221946,
+    "ast_hash": "fba43ab827b90f37158e8be3a7ec9380",
+    "semantic_hash": ""
+  },
+  "src/lib/models/VerificationDocument.ts": {
+    "mtime": 1795595114.4275022,
+    "seen": 1795597635.0222557,
+    "ast_hash": "16da4d264557e8f8ae0f40f7f98991ed",
+    "semantic_hash": ""
+  },
+  "src/lib/notifications.ts": {
+    "mtime": 1795595184.5832095,
+    "seen": 1795597635.02227,
+    "ast_hash": "f9b2e8de580395a9441ef925fe880b5c",
+    "semantic_hash": ""
+  },
+  "src/lib/rate-limit.ts": {
+    "mtime": 1795597079.7988687,
+    "seen": 1795597635.0222988,
+    "ast_hash": "1eb0c474fc359f14e2a7526a780cdc3c",
+    "semantic_hash": ""
+  },
+  "tests/auction-rules.test.mjs": {
+    "mtime": 1795595897.406896,
+    "seen": 1795597635.0224228,
+    "ast_hash": "f20d0ced32f38c10890f0dbf3a8e9a5b",
+    "semantic_hash": ""
+  },
+  "tests/identity.test.mjs": {
+    "mtime": 1795595906.3852377,
+    "seen": 1795597635.0224535,
+    "ast_hash": "8b7d5d5ae28e625529a7ba3d42cbc3b4",
+    "semantic_hash": ""
+  },
+  "tests/integration/auction.int.test.mjs": {
+    "mtime": 1795597043.4861777,
+    "seen": 1795597635.0224679,
+    "ast_hash": "fd52dc446f5eca8e45c5b897f43d1d6c",
+    "semantic_hash": ""
+  },
+  "tests/integration/hooks.mjs": {
+    "mtime": 1795597060.5621195,
+    "seen": 1795597635.022474,
+    "ast_hash": "b0705b9fd8be5d7428244dc179975c43",
+    "semantic_hash": ""
+  },
+  "tests/integration/register.mjs": {
+    "mtime": 1795596968.5839753,
+    "seen": 1795597635.02248,
+    "ast_hash": "fa0165233f37704777197ab1e084f336",
+    "semantic_hash": ""
+  },
+  "tests/integration/verification.int.test.mjs": {
+    "mtime": 1795597190.8746762,
+    "seen": 1795597635.022486,
+    "ast_hash": "15c656801da3b7951195abc61e92fe31",
+    "semantic_hash": ""
+  },
+  "draft-archive/README.txt": {
+    "mtime": 1795595514.8177936,
+    "seen": 1795597635.0234296,
+    "ast_hash": "ca27d42723b56690dd871020c30c33d0",
+    "semantic_hash": ""
+  },
+  "draft-archive/admin-verification/page.tsx.txt": {
+    "mtime": 1795085690.9615476,
+    "seen": 1795597635.0234358,
+    "ast_hash": "01c29b7b4ff9f8a39bcc18ecbcd569f7",
+    "semantic_hash": ""
+  },
+  "draft-archive/api/admin-verification/route.ts.txt": {
+    "mtime": 1795086169.8599508,
+    "seen": 1795597635.0234416,
+    "ast_hash": "74b09b0b49caf5a9d38f8bb50b9188eb",
+    "semantic_hash": ""
+  },
+  "draft-archive/api/auctions-id-bid/route.ts.txt": {
+    "mtime": 1795085004.4451306,
+    "seen": 1795597635.0234478,
+    "ast_hash": "b8d625e6bb6d33e25cbadc359d162e6b",
+    "semantic_hash": ""
+  },
+  "draft-archive/api/user-offers-received/route.ts.txt": {
+    "mtime": 1795085464.554945,
+    "seen": 1795597635.023454,
+    "ast_hash": "9f7daedea9a376aa1a95c8c45ffc906a",
+    "semantic_hash": ""
+  },
+  "draft-archive/api/verification-submit/route.ts.txt": {
+    "mtime": 1795084941.480673,
+    "seen": 1795597635.0234601,
+    "ast_hash": "92212535452d7316c1591e28e5b85663",
+    "semantic_hash": ""
+  },
+  "draft-archive/components/NidVerificationCard.tsx.txt": {
+    "mtime": 1795086348.7279437,
+    "seen": 1795597635.0234659,
+    "ast_hash": "443111325937320f01ce4e27c832a4df",
+    "semantic_hash": ""
+  },
+  "draft-archive/components/OffersReceived.tsx.txt": {
+    "mtime": 1795085379.167529,
+    "seen": 1795597635.023472,
+    "ast_hash": "4f7daa994b4072fd8572728721717979",
+    "semantic_hash": ""
+  },
+  "draft-archive/models/VerificationRequest.ts.txt": {
+    "mtime": 1795084805.2410622,
+    "seen": 1795597635.023478,
+    "ast_hash": "92d34ece427eb94bae1261429dbedc52",
     "semantic_hash": ""
   }
 }

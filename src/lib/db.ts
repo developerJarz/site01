@@ -11,6 +11,17 @@ import "@/lib/models/Subscription";
 import "@/lib/models/Blog";
 import "@/lib/models/SiteSettings";
 import "@/lib/models/Otp";
+import "@/lib/models/Auction";
+import "@/lib/models/Bid";
+import "@/lib/models/AuctionEvent";
+import "@/lib/models/AuctionOffer";
+import "@/lib/models/BidderVerification";
+import "@/lib/models/VerificationDocument";
+import "@/lib/models/Notification";
+import "@/lib/models/AuditLog";
+import "@/lib/models/RateLimit";
+import "@/lib/models/FraudReport";
+import "@/lib/models/DealRoom";
 
 /**
  * Strip query parameters that Mongoose 9 does not support
